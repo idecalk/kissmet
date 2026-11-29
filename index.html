@@ -14,10 +14,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=14">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
 <header class="nav">
   <div class="wrap nav-inner">
@@ -29,15 +30,23 @@
       </svg>
       <span>kissmet</span>
     </a>
-    <nav class="links" aria-label="Sections">
+    <nav class="links" id="navLinks" aria-label="Sections">
       <a href="#how" data-i18n="nav.how">How it works</a>
-      <a href="#approach" data-i18n="nav.approach">Our approach</a>
+      <a href="#matching" data-i18n="nav.matching">Matching</a>
+      <a href="#quiz" data-i18n="nav.quiz">Quiz</a>
       <a href="#diaspora" data-i18n="nav.diaspora">For the diaspora</a>
       <a href="#faq" data-i18n="nav.faq">FAQ</a>
     </nav>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+      </div>
+      <a class="btn btn-small nav-cta" href="#quiz" data-i18n="nav.cta">Take the quiz</a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">
+        <span class="sr-only" data-i18n="nav.menu">Menu</span>
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
+      </button>
     </div>
   </div>
 </header>
@@ -48,12 +57,13 @@
   <section class="hero wrap">
     <div class="hero-text">
       <p class="eyebrow" data-i18n="hero.eyebrow">Matchmaking for the Turkish diaspora</p>
-      <h1 data-i18n="hero.title">Kısmet, with a little help from <em>science</em>.</h1>
-      <p class="lede" data-i18n="hero.lede">Kissmet matches people through psychology. We get to know you with scientific assessments and real conversations with psychologists. Then our algorithm and AI help us find the person who truly fits you.</p>
-      <div class="hero-actions">
-        <a class="btn" href="#how" data-i18n="hero.cta">See how it works</a>
-        <span class="soon"><span class="dot" aria-hidden="true"></span><span data-i18n="soon">Applications opening soon</span></span>
+      <h1 class="kinetic" data-i18n="hero.title">Kısmet, with a little help from <em>science</em>.</h1>
+      <p class="lede rise" data-i18n="hero.lede">Kissmet matches people through psychology. We get to know you with scientific assessments and real conversations with psychologists. Then our algorithm and AI help us find the person who truly fits you.</p>
+      <div class="hero-actions rise">
+        <a class="btn btn-shine" href="#quiz" data-i18n="hero.cta">Take the 60 second quiz</a>
+        <a class="btn btn-ghost" href="#how" data-i18n="hero.cta2">How it works</a>
       </div>
+      <p class="soon rise"><span class="dot" aria-hidden="true"></span><span data-i18n="soon">Applications opening soon</span></p>
     </div>
 
     <figure class="hero-art">
@@ -104,6 +114,10 @@
       </svg>
       <div class="art-controls">
         <span class="hint"><span class="hint-heart" aria-hidden="true">&#9829;</span> <span data-i18n="art.hint">Tap the heart to pop it</span></span>
+        <button type="button" class="motion-toggle" id="motionToggle" aria-pressed="false">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><rect class="ico-pause" x="2" y="1.5" width="2.6" height="9" rx="1" fill="currentColor"/><rect class="ico-pause" x="7.4" y="1.5" width="2.6" height="9" rx="1" fill="currentColor"/><path class="ico-play" d="M3 1.8v8.4l7-4.2z" fill="currentColor" style="display:none"/></svg>
+          <span id="motionLabel" data-i18n="motion.pause">Pause animation</span>
+        </button>
       </div>
       <figcaption class="define">
         <span class="word">kısmet</span>
@@ -113,53 +127,159 @@
     </figure>
   </section>
 
-  <!-- How it works -->
+  <!-- Values ribbon -->
+  <div class="ribbon" aria-hidden="true">
+    <div class="ribbon-track">
+      <span data-i18n="rib.1">Psychology first</span><i>&#9829;</i>
+      <span data-i18n="rib.2">Two cultures, one home</span><i>&#9829;</i>
+      <span data-i18n="rib.3">Real compatibility</span><i>&#9829;</i>
+      <span data-i18n="rib.4">Family matters</span><i>&#9829;</i>
+      <span data-i18n="rib.5">Guided by psychologists</span><i>&#9829;</i>
+      <span data-i18n="rib.6">No endless swiping</span><i>&#9829;</i>
+    </div>
+  </div>
+
+  <!-- How it works: scroll timeline -->
   <section id="how" class="section">
     <div class="wrap">
-      <p class="eyebrow" data-i18n="how.eyebrow">How it works</p>
-      <h2 data-i18n="how.title">From knowing yourself to meeting your kısmet.</h2>
-      <ol class="steps">
-        <li class="step reveal">
-          <span class="num">01</span>
-          <h3 data-i18n="how.s1.t">Know yourself</h3>
-          <p data-i18n="how.s1.d">Start with psychological assessments that look at your personality, values, attachment style and what you want from a relationship.</p>
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="how.eyebrow">How it works</p>
+        <h2 data-i18n="how.title">From knowing yourself to meeting your kısmet.</h2>
+      </div>
+      <ol class="timeline" id="timeline">
+        <li class="t-rail" aria-hidden="true"><span class="t-fill" id="tFill"></span><span class="t-heart" id="tHeart">&#9829;</span></li>
+        <li class="t-step reveal">
+          <div class="t-card lift">
+            <span class="num">01</span>
+            <h3 data-i18n="how.s1.t">Know yourself</h3>
+            <p data-i18n="how.s1.d">Start with psychological assessments that look at your personality, values, attachment style and what you want from a relationship.</p>
+          </div>
         </li>
-        <li class="step reveal">
-          <span class="num">02</span>
-          <h3 data-i18n="how.s2.t">Meet a psychologist</h3>
-          <p data-i18n="how.s2.d">A conversation with one of our psychologists adds the human depth that no test can capture on its own.</p>
+        <li class="t-step reveal">
+          <div class="t-card lift">
+            <span class="num">02</span>
+            <h3 data-i18n="how.s2.t">Meet a psychologist</h3>
+            <p data-i18n="how.s2.d">A conversation with one of our psychologists adds the human depth that no test can capture on its own.</p>
+          </div>
         </li>
-        <li class="step reveal">
-          <span class="num">03</span>
-          <h3 data-i18n="how.s3.t">Smart matching</h3>
-          <p data-i18n="how.s3.d">Our algorithm and AI compare profiles across many dimensions to find real compatibility, not just shared hobbies.</p>
+        <li class="t-step reveal">
+          <div class="t-card lift">
+            <span class="num">03</span>
+            <h3 data-i18n="how.s3.t">Smart matching</h3>
+            <p data-i18n="how.s3.d">Our algorithm and AI compare profiles across many dimensions to find real compatibility, not just shared hobbies.</p>
+          </div>
         </li>
-        <li class="step reveal">
-          <span class="num">04</span>
-          <h3 data-i18n="how.s4.t">Meet your kısmet</h3>
-          <p data-i18n="how.s4.d">When we find a strong match, we introduce you. The rest is up to the two of you.</p>
+        <li class="t-step reveal">
+          <div class="t-card lift">
+            <span class="num">04</span>
+            <h3 data-i18n="how.s4.t">Meet your kısmet</h3>
+            <p data-i18n="how.s4.d">When we find a strong match, we introduce you. The rest is up to the two of you.</p>
+          </div>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <!-- How matching works: example profiles -->
+  <section id="matching" class="section soft">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="match.eyebrow">How matching works</p>
+        <h2 data-i18n="match.title">We look for the deep things you share.</h2>
+        <p class="section-lede" data-i18n="match.lede">Interests are easy to list. Compatibility lives deeper: in your values, in how you handle conflict, in the life you want to build.</p>
+      </div>
+      <div class="match-card reveal" id="matchCard">
+        <span class="example-tag" data-i18n="match.example">Example</span>
+        <div class="match-head">
+          <div class="person"><span class="avatar a-red" aria-hidden="true">E</span><span><strong>Elif</strong><small data-i18n="match.pa">29, loves long breakfasts</small></span></div>
+          <div class="verdict" id="verdict"><span class="verdict-heart" aria-hidden="true">&#9829;</span><span data-i18n="match.verdict">Strong match on what matters most</span></div>
+          <div class="person right"><span><strong>Deniz</strong><small data-i18n="match.pb">31, always the one who calls</small></span><span class="avatar a-pink" aria-hidden="true">D</span></div>
+        </div>
+        <ul class="traits">
+          <li class="trait strong"><span class="chip" data-i18n="match.t1">Family comes first</span><span class="link"><span class="link-label" data-i18n="match.d1">Values</span><span class="link-line"></span></span><span class="chip" data-i18n="match.t1">Family comes first</span></li>
+          <li class="trait strong"><span class="chip" data-i18n="match.t2">Talks things through</span><span class="link"><span class="link-label" data-i18n="match.d2">Conflict style</span><span class="link-line"></span></span><span class="chip" data-i18n="match.t2">Talks things through</span></li>
+          <li class="trait strong"><span class="chip" data-i18n="match.t3">Secure</span><span class="link"><span class="link-label" data-i18n="match.d3">Attachment</span><span class="link-line"></span></span><span class="chip" data-i18n="match.t3">Secure</span></li>
+          <li class="trait strong"><span class="chip" data-i18n="match.t4">Kids someday</span><span class="link"><span class="link-label" data-i18n="match.d4">Life goals</span><span class="link-line"></span></span><span class="chip" data-i18n="match.t4">Kids someday</span></li>
+          <li class="trait partial"><span class="chip" data-i18n="match.t5a">Turkish, German</span><span class="link"><span class="link-label" data-i18n="match.d5">Languages</span><span class="link-line"></span></span><span class="chip" data-i18n="match.t5b">Turkish, English</span></li>
+          <li class="trait diff"><span class="chip" data-i18n="match.t6a">Hiking</span><span class="link"><span class="link-label" data-i18n="match.d6">Weekends</span><span class="link-line"></span></span><span class="chip" data-i18n="match.t6b">Museums</span></li>
+        </ul>
+        <div class="legend">
+          <span><i class="lg strong"></i><span data-i18n="match.l1">Shared deeply</span></span>
+          <span><i class="lg partial"></i><span data-i18n="match.l2">Partly shared</span></span>
+          <span><i class="lg diff"></i><span data-i18n="match.l3">Different, and that is fine</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 60 second quiz -->
+  <section id="quiz" class="section">
+    <div class="wrap quiz-wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="quiz.eyebrow">60 second quiz</p>
+        <h2 data-i18n="quiz.title">What is your relating style?</h2>
+        <p class="section-lede" data-i18n="quiz.note">Just for fun. The real Kissmet assessment is built with psychologists and goes much deeper.</p>
+      </div>
+      <div class="quiz reveal" id="quiz-box" aria-live="polite">
+        <div class="quiz-progress" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="quiz-stage" id="quizStage">
+          <div class="q active" data-q="0">
+            <p class="q-count"><span data-i18n="quiz.count1">Question 1 of 3</span></p>
+            <h3 data-i18n="quiz.q1">A perfect Sunday looks like</h3>
+            <div class="options">
+              <button type="button" class="opt" data-v="a"><span class="opt-emoji" aria-hidden="true">&#127859;</span><span data-i18n="quiz.q1a">A long breakfast with family</span></button>
+              <button type="button" class="opt" data-v="b"><span class="opt-emoji" aria-hidden="true">&#9749;</span><span data-i18n="quiz.q1b">A slow morning, just the two of us</span></button>
+            </div>
+          </div>
+          <div class="q" data-q="1">
+            <p class="q-count"><span data-i18n="quiz.count2">Question 2 of 3</span></p>
+            <h3 data-i18n="quiz.q2">When something bothers you</h3>
+            <div class="options">
+              <button type="button" class="opt" data-v="a"><span class="opt-emoji" aria-hidden="true">&#128172;</span><span data-i18n="quiz.q2a">I talk about it right away</span></button>
+              <button type="button" class="opt" data-v="b"><span class="opt-emoji" aria-hidden="true">&#127807;</span><span data-i18n="quiz.q2b">I take some time, then we talk</span></button>
+            </div>
+          </div>
+          <div class="q" data-q="2">
+            <p class="q-count"><span data-i18n="quiz.count3">Question 3 of 3</span></p>
+            <h3 data-i18n="quiz.q3">Home feels like</h3>
+            <div class="options">
+              <button type="button" class="opt" data-v="a"><span class="opt-emoji" aria-hidden="true">&#129309;</span><span data-i18n="quiz.q3a">Both cultures at once</span></button>
+              <button type="button" class="opt" data-v="b"><span class="opt-emoji" aria-hidden="true">&#127969;</span><span data-i18n="quiz.q3b">Something new we build together</span></button>
+            </div>
+          </div>
+          <div class="q result" data-q="3">
+            <p class="eyebrow" data-i18n="quiz.result">Your relating style</p>
+            <h3 class="result-title" id="resultTitle"></h3>
+            <p class="result-text" id="resultText"></p>
+            <div class="result-actions">
+              <a class="btn btn-shine" href="#closing" data-i18n="quiz.next">When does Kissmet open?</a>
+              <button type="button" class="btn btn-ghost" id="quizAgain" data-i18n="quiz.again">Try again</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- Approach -->
   <section id="approach" class="section dark">
     <div class="wrap">
-      <p class="eyebrow" data-i18n="approach.eyebrow">Our approach</p>
-      <h2 data-i18n="approach.title">Less swiping. More understanding.</h2>
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="approach.eyebrow">Our approach</p>
+        <h2 data-i18n="approach.title">Less swiping. More understanding.</h2>
+      </div>
       <div class="pillars">
-        <article class="pillar reveal">
+        <article class="pillar reveal lift">
           <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="8" fill="#d4495e"/></svg>
           <h3 data-i18n="approach.p1.t">Psychology first</h3>
           <p data-i18n="approach.p1.d">Lasting relationships are built on compatible values and personalities. That is where we start, not with a photo.</p>
         </article>
-        <article class="pillar reveal">
+        <article class="pillar reveal lift">
           <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="30" cy="24" r="11" fill="#fff"/><circle cx="18" cy="24" r="11" fill="#e53a50"/><path d="M24 14.78A11 11 0 0 1 24 33.22A11 11 0 0 1 24 14.78Z" fill="#f4a6b4"/></svg>
           <h3 data-i18n="approach.p2.t">People and technology together</h3>
           <p data-i18n="approach.p2.d">Psychologists bring empathy and judgment. Our algorithm and AI bring scale and precision. Together they see more than either could alone.</p>
         </article>
-        <article class="pillar reveal">
+        <article class="pillar reveal lift">
           <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c-7 8-10 13-10 19a10 10 0 0 0 20 0c0-6-3-11-10-19Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="27" r="5" fill="#f4a6b4"/></svg>
           <h3 data-i18n="approach.p3.t">Rooted in culture</h3>
           <p data-i18n="approach.p3.d">Family, language, traditions and the in between life abroad all matter. Kissmet understands them because we live them too.</p>
@@ -168,12 +288,39 @@
     </div>
   </section>
 
+  <!-- Privacy -->
+  <section id="privacy" class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="priv.eyebrow">Privacy</p>
+        <h2 data-i18n="priv.title">Discretion, by design.</h2>
+      </div>
+      <div class="privacy-grid">
+        <article class="p-card reveal lift">
+          <svg class="p-icon" viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="18" width="22" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 18v-4a6 6 0 0 1 12 0v4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="25" r="2.2" fill="currentColor"/></svg>
+          <h3 data-i18n="priv.c1t">Never public</h3>
+          <p data-i18n="priv.c1d">Your profile is not a listing anyone can browse. Only the people helping you find your match see it.</p>
+        </article>
+        <article class="p-card reveal lift">
+          <svg class="p-icon" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="14" cy="14" r="4.5"/><circle cx="26" cy="14" r="4.5"/><path d="M6 31c0-5 3.6-8.5 8-8.5s8 3.5 8 8.5M18 31c0-5 3.6-8.5 8-8.5s8 3.5 8 8.5"/></g></svg>
+          <h3 data-i18n="priv.c2t">Mutual introductions</h3>
+          <p data-i18n="priv.c2d">You are introduced only when both of you say yes.</p>
+        </article>
+        <article class="p-card reveal lift">
+          <svg class="p-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 33s-11-6.5-11-14a6 6 0 0 1 11-3.3A6 6 0 0 1 31 19c0 7.5-11 14-11 14Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <h3 data-i18n="priv.c3t">Your story, your pace</h3>
+          <p data-i18n="priv.c3d">You decide what to share and when, with family included.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- Diaspora -->
   <section id="diaspora" class="section blush">
     <div class="wrap diaspora">
-      <div>
+      <div class="reveal">
         <p class="eyebrow" data-i18n="diaspora.eyebrow">For the diaspora</p>
-        <h2 class="big" data-i18n="diaspora.title">Istanbul or Illinois.<br>Ankara or Amsterdam.</h2>
+        <h2 class="big"><span data-i18n="diaspora.lead">Istanbul or</span><br><span class="rotator" id="rotator" aria-live="off">Illinois</span></h2>
       </div>
       <div class="diaspora-text reveal">
         <p data-i18n="diaspora.p1">Growing up between two cultures shapes who you are and who you are looking for. Finding someone who understands both of your worlds can feel like pure luck.</p>
@@ -185,64 +332,77 @@
   <!-- FAQ -->
   <section id="faq" class="section">
     <div class="wrap faq-wrap">
-      <div>
+      <div class="section-head reveal">
         <p class="eyebrow" data-i18n="faq.eyebrow">FAQ</p>
         <h2 data-i18n="faq.title">Questions, answered.</h2>
       </div>
-      <div class="faq">
+      <div class="faq reveal">
         <details>
           <summary data-i18n="faq.q1">Who is Kissmet for?</summary>
-          <p data-i18n="faq.a1">Members of the Turkish diaspora who are looking for a meaningful, long term relationship and want a more thoughtful way to find it.</p>
+          <div class="faq-body"><p data-i18n="faq.a1">Members of the Turkish diaspora who are looking for a meaningful, long term relationship and want a more thoughtful way to find it.</p></div>
         </details>
         <details>
           <summary data-i18n="faq.q2">Is Kissmet a dating app?</summary>
-          <p data-i18n="faq.a2">No. There is no endless swiping. Kissmet is a matchmaking service: we get to know you first, then introduce you to people who are genuinely compatible with you.</p>
+          <div class="faq-body"><p data-i18n="faq.a2">No. There is no endless swiping. Kissmet is a matchmaking service: we get to know you first, then introduce you to people who are genuinely compatible with you.</p></div>
         </details>
         <details>
           <summary data-i18n="faq.q3">What do the assessments measure?</summary>
-          <p data-i18n="faq.a3">Areas that research links to relationship success, such as personality traits, values, attachment style, communication and life goals. We work with psychologists to interpret the results.</p>
+          <div class="faq-body"><p data-i18n="faq.a3">Areas that research links to relationship success, such as personality traits, values, attachment style, communication and life goals. We work with psychologists to interpret the results.</p></div>
         </details>
         <details>
           <summary data-i18n="faq.q4">Where does AI come in?</summary>
-          <p data-i18n="faq.a4">Our algorithm and AI look for patterns of compatibility across everything we learn about you, so we can suggest matches a simple filter would miss. Psychologists remain part of the process.</p>
+          <div class="faq-body"><p data-i18n="faq.a4">Our algorithm and AI look for patterns of compatibility across everything we learn about you, so we can suggest matches a simple filter would miss. Psychologists remain part of the process.</p></div>
         </details>
         <details>
           <summary data-i18n="faq.q5">When can I join?</summary>
-          <p data-i18n="faq.a5">Applications are opening soon. Check back here for updates.</p>
+          <div class="faq-body"><p data-i18n="faq.a5">Applications are opening soon. Check back here for updates.</p></div>
         </details>
       </div>
     </div>
   </section>
 
   <!-- Closing -->
-  <section class="closing">
-    <div class="wrap">
+  <section class="closing" id="closing">
+    <div class="wrap closing-inner reveal">
       <svg class="closing-mark" viewBox="0 0 88 56" aria-hidden="true">
         <circle cx="58" cy="28" r="22" fill="#fff" stroke="#e3cfc8"/>
         <circle cx="30" cy="28" r="22" fill="#c8102e"/>
         <path d="M44 11.03A22 22 0 0 1 44 44.97A22 22 0 0 1 44 11.03Z" fill="#f4a6b4"/>
       </svg>
       <h2 data-i18n="closing.title">Your kısmet might be closer than you think.</h2>
-      <span class="soon"><span class="dot" aria-hidden="true"></span><span data-i18n="soon">Applications opening soon</span></span>
+      <p class="section-lede" data-i18n="closing.text">Applications open soon. Until then, take the quiz and check back for the launch.</p>
+      <div class="closing-actions">
+        <a class="btn btn-shine" href="#quiz" data-i18n="closing.cta">Take the quiz while you wait</a>
+      </div>
     </div>
   </section>
 
 </main>
 
 <footer class="footer">
-  <div class="wrap footer-inner">
-    <span class="brand small">
-      <svg class="mark" viewBox="0 0 44 28" aria-hidden="true">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <span class="brand small">
+        <svg class="mark" viewBox="0 0 44 28" aria-hidden="true">
         <circle cx="29" cy="14" r="11" fill="#fff" stroke="#e3cfc8"/>
         <circle cx="15" cy="14" r="11" fill="#c8102e"/>
         <path d="M22 5.52A11 11 0 0 1 22 22.48A11 11 0 0 1 22 5.52Z" fill="#f4a6b4"/>
       </svg>
-      <span>kissmet</span>
-    </span>
-    <span data-i18n="footer">© 2026 Kissmet. Matchmaking for the Turkish diaspora.</span>
+        <span>kissmet</span>
+      </span>
+      <p data-i18n="footer.tag">Psychology based matchmaking for the Turkish diaspora.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#how" data-i18n="nav.how">How it works</a>
+      <a href="#matching" data-i18n="nav.matching">Matching</a>
+      <a href="#quiz" data-i18n="nav.quiz">Quiz</a>
+      <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <p class="footer-copy" data-i18n="footer">© 2026 Kissmet. Matchmaking for the Turkish diaspora.</p>
   </div>
 </footer>
 
-<script src="script.js?v=13"></script>
+<script src="script.js?v=14"></script>
 </body>
 </html>

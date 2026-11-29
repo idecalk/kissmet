@@ -10,7 +10,83 @@
       'hero.eyebrow': 'Matchmaking for the Turkish diaspora',
       'hero.title': 'Kısmet, with a little help from <em>science</em>.',
       'hero.lede': 'Kissmet matches people through psychology. We get to know you with scientific assessments and real conversations with psychologists. Then our algorithm and AI help us find the person who truly fits you.',
-      'hero.cta': 'See how it works',
+      'hero.cta': 'Take the 60 second quiz',
+      'nav.matching': 'Matching',
+      'nav.quiz': 'Quiz',
+      'nav.privacy': 'Privacy',
+      'nav.cta': 'Take the quiz',
+      'nav.menu': 'Menu',
+      'hero.cta2': 'How it works',
+      'rib.1': 'Psychology first',
+      'rib.2': 'Two cultures, one home',
+      'rib.3': 'Real compatibility',
+      'rib.4': 'Family matters',
+      'rib.5': 'Guided by psychologists',
+      'rib.6': 'No endless swiping',
+      'motion.pause': 'Pause animation',
+      'motion.play': 'Play animation',
+      'match.eyebrow': 'How matching works',
+      'match.title': 'We look for the deep things you share.',
+      'match.lede': 'Interests are easy to list. Compatibility lives deeper: in your values, in how you handle conflict, in the life you want to build.',
+      'match.example': 'Example',
+      'match.pa': '29, loves long breakfasts',
+      'match.pb': '31, always the one who calls home',
+      'match.verdict': 'Strong match on what matters most',
+      'match.t1': 'Family comes first',
+      'match.d1': 'Values',
+      'match.t2': 'Talks things through',
+      'match.d2': 'Conflict style',
+      'match.t3': 'Secure',
+      'match.d3': 'Attachment',
+      'match.t4': 'Kids someday',
+      'match.d4': 'Life goals',
+      'match.t5a': 'Turkish, German',
+      'match.t5b': 'Turkish, English',
+      'match.d5': 'Languages',
+      'match.t6a': 'Hiking',
+      'match.t6b': 'Museums',
+      'match.d6': 'Weekends',
+      'match.l1': 'Shared deeply',
+      'match.l2': 'Partly shared',
+      'match.l3': 'Different, and that is fine',
+      'quiz.eyebrow': '60 second quiz',
+      'quiz.title': 'What is your relating style?',
+      'quiz.note': 'Just for fun. The real Kissmet assessment is built with psychologists and goes much deeper.',
+      'quiz.count1': 'Question 1 of 3',
+      'quiz.count2': 'Question 2 of 3',
+      'quiz.count3': 'Question 3 of 3',
+      'quiz.q1': 'A perfect Sunday looks like',
+      'quiz.q1a': 'A long breakfast with family',
+      'quiz.q1b': 'A slow morning, just the two of us',
+      'quiz.q2': 'When something bothers you',
+      'quiz.q2a': 'I talk about it right away',
+      'quiz.q2b': 'I take some time, then we talk',
+      'quiz.q3': 'Home feels like',
+      'quiz.q3a': 'Both cultures at once',
+      'quiz.q3b': 'Something new we build together',
+      'quiz.result': 'Your relating style',
+      'quiz.next': 'When does Kissmet open?',
+      'quiz.again': 'Try again',
+      'quiz.r3t': 'The Warm Connector',
+      'quiz.r3d': 'You light up around people and say what you feel. You would thrive with someone who loves a full table as much as you do.',
+      'quiz.r2t': 'The Bridge Builder',
+      'quiz.r2d': 'You bring people and worlds together, and you value honest talk. A partner who moves easily between cultures would suit you.',
+      'quiz.r1t': 'The Thoughtful Anchor',
+      'quiz.r1d': 'You think before you speak and you protect your calm. Someone patient and steady would feel like home.',
+      'quiz.r0t': 'The Independent Romantic',
+      'quiz.r0d': 'You love closeness on your own terms and dream of building something new. A curious, open partner would match your pace.',
+      'priv.eyebrow': 'Privacy',
+      'priv.title': 'Discretion, by design.',
+      'priv.c1t': 'Never public',
+      'priv.c1d': 'Your profile is not a listing anyone can browse. Only the people helping you find your match see it.',
+      'priv.c2t': 'Mutual introductions',
+      'priv.c2d': 'You are introduced only when both of you say yes.',
+      'priv.c3t': 'Your story, your pace',
+      'priv.c3d': 'You decide what to share and when, with family included.',
+      'diaspora.lead': 'Istanbul or',
+      'closing.text': 'Applications open soon. Until then, take the quiz and check back for the launch.',
+      'closing.cta': 'Take the quiz while you wait',
+      'footer.tag': 'Psychology based matchmaking for the Turkish diaspora.',
       'soon': 'Applications opening soon',
       'art.you': 'you',
       'art.them': 'them',
@@ -65,7 +141,83 @@
       'hero.eyebrow': 'Türk diasporası için eşleştirme',
       'hero.title': 'Kısmet, biraz da <em>bilimle</em>.',
       'hero.lede': 'Kissmet insanları psikolojiyle eşleştirir. Seni bilimsel testler ve psikologlarla yapılan gerçek görüşmelerle tanıyoruz. Ardından algoritmamız ve yapay zekâ ile sana gerçekten uyan kişiyi buluyoruz.',
-      'hero.cta': 'Nasıl çalıştığını gör',
+      'hero.cta': '60 saniyelik teste başla',
+      'nav.matching': 'Eşleştirme',
+      'nav.quiz': 'Test',
+      'nav.privacy': 'Gizlilik',
+      'nav.cta': 'Teste başla',
+      'nav.menu': 'Menü',
+      'hero.cta2': 'Nasıl çalışır',
+      'rib.1': 'Önce psikoloji',
+      'rib.2': 'İki kültür, tek yuva',
+      'rib.3': 'Gerçek uyum',
+      'rib.4': 'Aile önemli',
+      'rib.5': 'Psikologlarla birlikte',
+      'rib.6': 'Sonsuz kaydırma yok',
+      'motion.pause': 'Animasyonu durdur',
+      'motion.play': 'Animasyonu oynat',
+      'match.eyebrow': 'Eşleştirme nasıl işliyor',
+      'match.title': 'Paylaştığınız derin şeylere bakıyoruz.',
+      'match.lede': 'İlgi alanlarını saymak kolay. Uyum ise daha derinde: değerlerinizde, anlaşmazlıkları nasıl çözdüğünüzde, kurmak istediğiniz hayatta.',
+      'match.example': 'Örnek',
+      'match.pa': '29, uzun kahvaltılara bayılır',
+      'match.pb': '31, evi hep ilk arayan',
+      'match.verdict': 'En önemli konularda güçlü uyum',
+      'match.t1': 'Önce aile',
+      'match.d1': 'Değerler',
+      'match.t2': 'Konuşarak çözer',
+      'match.d2': 'Anlaşmazlıkta',
+      'match.t3': 'Güvenli',
+      'match.d3': 'Bağlanma',
+      'match.t4': 'Bir gün çocuk',
+      'match.d4': 'Hayat hedefi',
+      'match.t5a': 'Türkçe, Almanca',
+      'match.t5b': 'Türkçe, İngilizce',
+      'match.d5': 'Diller',
+      'match.t6a': 'Doğa yürüyüşü',
+      'match.t6b': 'Müzeler',
+      'match.d6': 'Hafta sonu',
+      'match.l1': 'Derinden ortak',
+      'match.l2': 'Kısmen ortak',
+      'match.l3': 'Farklı, ve bu da güzel',
+      'quiz.eyebrow': '60 saniyelik test',
+      'quiz.title': 'Senin ilişki tarzın ne?',
+      'quiz.note': 'Sadece eğlence için. Gerçek Kissmet değerlendirmesi psikologlarla hazırlanıyor ve çok daha derine iniyor.',
+      'quiz.count1': 'Soru 1 / 3',
+      'quiz.count2': 'Soru 2 / 3',
+      'quiz.count3': 'Soru 3 / 3',
+      'quiz.q1': 'Mükemmel bir pazar günü',
+      'quiz.q1a': 'Ailece uzun bir kahvaltı',
+      'quiz.q1b': 'Sadece ikimiz, ağırdan alınan bir sabah',
+      'quiz.q2': 'Bir şey canını sıktığında',
+      'quiz.q2a': 'Hemen konuşurum',
+      'quiz.q2b': 'Biraz düşünür, sonra konuşurum',
+      'quiz.q3': 'Ev bana şöyle hissettirir',
+      'quiz.q3a': 'İki kültür bir arada',
+      'quiz.q3b': 'Birlikte kurduğumuz yepyeni bir şey',
+      'quiz.result': 'İlişki tarzın',
+      'quiz.next': 'Kissmet ne zaman açılıyor?',
+      'quiz.again': 'Tekrar dene',
+      'quiz.r3t': 'Sıcak Bağ Kurucu',
+      'quiz.r3d': 'İnsanların arasında parlıyor, hissettiğini söylüyorsun. Kalabalık bir sofrayı senin kadar seven biriyle çok mutlu olursun.',
+      'quiz.r2t': 'Köprü Kuran',
+      'quiz.r2d': 'İnsanları ve dünyaları bir araya getiriyor, dürüst konuşmaya değer veriyorsun. Kültürler arasında rahatça gezinen bir partner sana çok yakışır.',
+      'quiz.r1t': 'Düşünceli Liman',
+      'quiz.r1d': 'Konuşmadan önce düşünüyor, huzurunu koruyorsun. Sabırlı ve dengeli biri sana ev gibi gelir.',
+      'quiz.r0t': 'Bağımsız Romantik',
+      'quiz.r0d': 'Yakınlığı kendi kurallarınla seviyor, yeni bir şey kurmayı hayal ediyorsun. Meraklı ve açık fikirli biri senin ritmine uyar.',
+      'priv.eyebrow': 'Gizlilik',
+      'priv.title': 'Gizlilik, en baştan.',
+      'priv.c1t': 'Asla herkese açık değil',
+      'priv.c1d': 'Profilin herkesin gezebileceği bir vitrin değil. Onu yalnızca eşleşmeni bulmana yardım eden ekip görür.',
+      'priv.c2t': 'Karşılıklı tanışma',
+      'priv.c2d': 'Yalnızca ikiniz de evet dediğinizde tanıştırılırsınız.',
+      'priv.c3t': 'Senin hikâyen, senin hızın',
+      'priv.c3d': 'Neyi, ne zaman paylaşacağına sen karar verirsin. Aile de dahil.',
+      'diaspora.lead': 'İstanbul ya da',
+      'closing.text': 'Başvurular yakında açılıyor. O zamana kadar testi çöz, açılış için tekrar uğra.',
+      'closing.cta': 'Beklerken testi çöz',
+      'footer.tag': 'Türk diasporası için psikolojiye dayalı eşleştirme.',
       'soon': 'Başvurular yakında açılıyor',
       'art.you': 'sen',
       'art.them': 'o',
@@ -115,6 +267,7 @@
   var STORE_KEY = 'kissmet-lang';
   var metaDesc = document.querySelector('meta[name="description"]');
 
+  var langHooks = [];
   function setLang(lang) {
     var dict = I18N[lang] || I18N.en;
     document.documentElement.lang = lang;
@@ -130,7 +283,16 @@
       b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
     });
     try { localStorage.setItem(STORE_KEY, lang); } catch (e) {}
+    langHooks.forEach(function (fn) { fn(lang, dict); });
   }
+  function t(key) {
+    var dict = I18N[document.documentElement.lang] || I18N.en;
+    return dict[key] != null ? dict[key] : (I18N.en[key] || '');
+  }
+
+  // Values ribbon: duplicate the items once so the loop is seamless (before translation)
+  var ribbon = document.querySelector('.ribbon-track');
+  if (ribbon) ribbon.innerHTML += ribbon.innerHTML;
 
   var saved = null;
   try { saved = localStorage.getItem(STORE_KEY); } catch (e) {}
@@ -400,7 +562,9 @@
     }
 
     // Loop: form the heart, let it beat, pop it like gum, start again
-    var phase = 'idle', raf = 0, t0 = 0, wobbled = false, holdTimer = 0, pending = false, inView = true;
+    var phase = 'idle', raf = 0, t0 = 0, wobbled = false, holdTimer = 0, pending = false, inView = true, paused = false;
+    var timers = [];
+    function later(fn, ms) { var id = setTimeout(fn, ms); timers.push(id); return id; }
     function frame(now) {
       if (!t0) t0 = now;
       var t = now - t0;
@@ -410,7 +574,7 @@
       render(FORM_END);
       phase = 'heart';
       svg.classList.add('done');
-      holdTimer = setTimeout(gumPop, HOLD);
+      holdTimer = later(gumPop, HOLD);
     }
     function play() {
       if (reduce || !canAnimate || !window.requestAnimationFrame) {
@@ -419,6 +583,7 @@
         svg.classList.add('done');
         return;
       }
+      if (paused) return;
       if (!inView) { pending = true; return; }
       pending = false;
       phase = 'forming';
@@ -429,7 +594,7 @@
       raf = requestAnimationFrame(frame);
     }
     function gumPop() {
-      if (phase !== 'heart' || reduce || !canAnimate) return;
+      if (phase !== 'heart' || reduce || !canAnimate || paused) return;
       phase = 'popping';
       clearTimeout(holdTimer);
       // Inflate quickly like a gum bubble: stretch and wobble bigger, then burst at once
@@ -442,11 +607,11 @@
         { transform: 'scale(1.48)', opacity: 1, offset: 0.97 },
         { transform: 'scale(1.52)', opacity: 0 }
       ], { duration: 650, easing: 'ease-in', fill: 'forwards' });
-      setTimeout(function () {
+      later(function () {
         svg.classList.remove('done', 'excited');
         gumBurst();
       }, 630);
-      setTimeout(function () {
+      later(function () {
         render(0);
         inflate.cancel();
         play();
@@ -455,7 +620,7 @@
 
     // Small hearts drifting up behind the big one while it beats
     function drift() {
-      if (!canAnimate || reduce || !inView || document.hidden || phase !== 'heart') return;
+      if (!canAnimate || reduce || paused || !inView || document.hidden || phase !== 'heart') return;
       var u = mini(ambientLayer, 150 + Math.random() * 120, 110 + Math.random() * 40,
         COLORS[Math.floor(Math.random() * COLORS.length)]);
       var s = 0.45 + Math.random() * 0.55, sway = (Math.random() - 0.5) * 50;
@@ -486,6 +651,30 @@
     }
     svg.addEventListener('click', gumPop);
 
+    // Pause: stop everything and leave a still heart; play: start the loop again
+    function clearLayer(layer) { while (layer.firstChild) layer.removeChild(layer.firstChild); }
+    window.kissmetHero = {
+      pause: function () {
+        paused = true;
+        timers.forEach(clearTimeout);
+        timers = [];
+        cancelAnimationFrame(raf);
+        cancelAnimationFrame(lettersRaf);
+        letters = [];
+        if (heartBeat.getAnimations) heartBeat.getAnimations().forEach(function (a) { a.cancel(); });
+        clearLayer(sparks);
+        clearLayer(ambientLayer);
+        render(FORM_END);
+        phase = 'heart';
+        svg.classList.add('done');
+      },
+      play: function () {
+        paused = false;
+        render(0);
+        play();
+      }
+    };
+
     // Start when the artwork scrolls into view; pause between loops while it is off screen
     render(0);
     svg.classList.add('ready');
@@ -502,13 +691,221 @@
     }
   })();
 
-  // Nav border once the page scrolls
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var root = document.documentElement;
+
+  // Kinetic hero headline: split into words that rise in one after another (once)
+  function splitWords(el) {
+    var nodes = Array.prototype.slice.call(el.childNodes), i = 0, frag = document.createDocumentFragment();
+    function word(child) {
+      var w = document.createElement('span'), inner = document.createElement('span');
+      w.className = 'w';
+      inner.style.setProperty('--i', i++);
+      inner.appendChild(child);
+      w.appendChild(inner);
+      return w;
+    }
+    nodes.forEach(function (n) {
+      if (n.nodeType === 3) {
+        n.textContent.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          frag.appendChild(/^\s+$/.test(part) ? document.createTextNode(' ') : word(document.createTextNode(part)));
+        });
+      } else {
+        frag.appendChild(word(n.cloneNode(true)));
+      }
+    });
+    el.innerHTML = '';
+    el.appendChild(frag);
+  }
+  var kinetic = document.querySelectorAll('.kinetic');
+  kinetic.forEach(function (el) { splitWords(el); el.classList.add('go'); });
+  langHooks.push(function () { kinetic.forEach(splitWords); });
+  document.querySelectorAll('.rise').forEach(function (el, k) {
+    el.style.transitionDelay = (0.45 + k * 0.08) + 's';
+    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('go'); }); });
+  });
+
+  // Pause / play all looping motion (hero heart, ribbon, rotating cities)
+  var motionBtn = document.getElementById('motionToggle');
+  function setMotionLabel() {
+    if (!motionBtn) return;
+    var isPaused = root.classList.contains('paused');
+    motionBtn.setAttribute('aria-pressed', String(isPaused));
+    document.getElementById('motionLabel').textContent = t(isPaused ? 'motion.play' : 'motion.pause');
+    motionBtn.querySelectorAll('.ico-pause').forEach(function (r) { r.style.display = isPaused ? 'none' : ''; });
+    motionBtn.querySelector('.ico-play').style.display = isPaused ? '' : 'none';
+  }
+  if (motionBtn) {
+    if (reduceMotion) motionBtn.hidden = true;
+    motionBtn.addEventListener('click', function () {
+      var nowPaused = !root.classList.contains('paused');
+      root.classList.toggle('paused', nowPaused);
+      if (window.kissmetHero) window.kissmetHero[nowPaused ? 'pause' : 'play']();
+      setMotionLabel();
+    });
+    langHooks.push(setMotionLabel);
+  }
+
+  // Mobile menu
+  var menuBtn = document.getElementById('menuBtn');
+  var navLinks = document.getElementById('navLinks');
+  function closeMenu() { navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+  if (menuBtn && navLinks) {
+    menuBtn.addEventListener('click', function () {
+      var open = !navLinks.classList.contains('open');
+      navLinks.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+  }
+
+  // Scroll: progress bar, nav shadow, active section link, timeline fill
   var nav = document.querySelector('.nav');
-  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 8); }
-  window.addEventListener('scroll', onScroll, { passive: true });
+  var bar = document.getElementById('progressBar');
+  var linkEls = Array.prototype.slice.call(document.querySelectorAll('#navLinks a'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main > section[id]'));
+  var timeline = document.getElementById('timeline');
+  var tFill = document.getElementById('tFill');
+  var tHeart = document.getElementById('tHeart');
+  var tSteps = timeline ? Array.prototype.slice.call(timeline.querySelectorAll('.t-step')) : [];
+  var ticking = false;
+  function onScroll() {
+    ticking = false;
+    var y = window.scrollY, vh = window.innerHeight;
+    var max = document.documentElement.scrollHeight - vh;
+    if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0).toFixed(4) + ')';
+    nav.classList.toggle('scrolled', y > 8);
+    // highlight the menu link of the section being read (none for sections not in the menu)
+    var current = '';
+    sections.forEach(function (sec) { if (sec.getBoundingClientRect().top <= 140) current = '#' + sec.id; });
+    linkEls.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === current); });
+    if (timeline) {
+      var r = timeline.getBoundingClientRect();
+      var p = Math.max(0, Math.min(1, (vh * 0.62 - r.top) / r.height));
+      tFill.style.transform = 'scaleY(' + p.toFixed(4) + ')';
+      tHeart.style.transform = 'translateY(' + (p * r.height).toFixed(1) + 'px)';
+      var lineY = r.top + p * r.height;
+      tSteps.forEach(function (st) { st.classList.toggle('lit', st.getBoundingClientRect().top + 40 <= lineY); });
+    }
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  window.addEventListener('resize', onScroll);
   onScroll();
 
-  // Reveal on scroll
+  // Matching example: lines draw in row by row; hover or tap a row to highlight it
+  document.querySelectorAll('.trait').forEach(function (row, k) {
+    row.style.setProperty('--row', k);
+    row.addEventListener('pointerenter', function () { row.classList.add('on'); });
+    row.addEventListener('pointerleave', function () { row.classList.remove('on'); });
+    row.addEventListener('click', function () { row.classList.toggle('on'); });
+  });
+
+  // 60 second quiz
+  (function quiz() {
+    var box = document.getElementById('quiz-box');
+    if (!box) return;
+    var qs = Array.prototype.slice.call(box.querySelectorAll('.q'));
+    var bars = Array.prototype.slice.call(box.querySelectorAll('.quiz-progress span'));
+    var title = document.getElementById('resultTitle');
+    var text = document.getElementById('resultText');
+    var answers = [], step = 0, resultKey = null, busy = false;
+    function show(next) {
+      var cur = qs[step];
+      cur.classList.add('leaving');
+      cur.classList.remove('active');
+      setTimeout(function () { cur.classList.remove('leaving'); }, 320);
+      step = next;
+      qs[step].classList.add('active');
+      bars.forEach(function (b, k) { b.classList.toggle('done', k < step); });
+      var focusTarget = qs[step].querySelector('h3');
+      if (focusTarget) { focusTarget.setAttribute('tabindex', '-1'); focusTarget.focus({ preventScroll: true }); }
+    }
+    function fillResult() {
+      if (!resultKey) return;
+      title.textContent = t('quiz.' + resultKey + 't');
+      text.textContent = t('quiz.' + resultKey + 'd');
+    }
+    box.addEventListener('click', function (e) {
+      var opt = e.target.closest('.opt');
+      if (!opt || busy) return;
+      busy = true;
+      opt.classList.add('picked');
+      answers[step] = opt.getAttribute('data-v');
+      setTimeout(function () {
+        if (step < 2) {
+          show(step + 1);
+        } else {
+          var count = answers.filter(function (v) { return v === 'a'; }).length;
+          resultKey = 'r' + count;
+          fillResult();
+          show(3);
+        }
+        busy = false;
+      }, 260);
+    });
+    document.getElementById('quizAgain').addEventListener('click', function () {
+      answers = [];
+      resultKey = null;
+      box.querySelectorAll('.opt.picked').forEach(function (o) { o.classList.remove('picked'); });
+      show(0);
+    });
+    langHooks.push(fillResult);
+  })();
+
+  // Rotating cities in the diaspora headline
+  (function rotator() {
+    var el = document.getElementById('rotator');
+    if (!el) return;
+    var CITIES = {
+      en: ['Illinois', 'Amsterdam', 'Berlin', 'London', 'Toronto', 'Vienna', 'Sydney', 'Paris'],
+      tr: ['Illinois', 'Amsterdam', 'Berlin', 'Londra', 'Toronto', 'Viyana', 'Sidney', 'Paris']
+    };
+    var k = 0, visible = false;
+    function list() { return CITIES[root.lang] || CITIES.en; }
+    function tick() {
+      if (reduceMotion || root.classList.contains('paused') || !visible || document.hidden) return;
+      el.classList.add('out');
+      setTimeout(function () {
+        k = (k + 1) % list().length;
+        el.textContent = list()[k];
+        el.classList.remove('out');
+        el.classList.add('in-start');
+        void el.offsetWidth;
+        el.classList.remove('in-start');
+      }, 330);
+    }
+    el.textContent = list()[0];
+    langHooks.push(function () { el.textContent = list()[k]; });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; }).observe(el);
+    } else { visible = true; }
+    setInterval(tick, 2200);
+  })();
+
+  // FAQ: smooth open and close
+  document.querySelectorAll('.faq details').forEach(function (d) {
+    var summary = d.querySelector('summary');
+    var body = d.querySelector('.faq-body');
+    summary.addEventListener('click', function (e) {
+      if (reduceMotion || !body.animate) return;
+      e.preventDefault();
+      if (d.open) {
+        var h = body.scrollHeight;
+        body.animate([{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 220, easing: 'cubic-bezier(0.3,0,0.8,0.15)' })
+          .onfinish = function () { d.open = false; };
+      } else {
+        d.open = true;
+        var h2 = body.scrollHeight;
+        body.animate([{ height: '0px', opacity: 0 }, { height: h2 + 'px', opacity: 1 }], { duration: 280, easing: 'cubic-bezier(0.05,0.7,0.1,1)' });
+      }
+    });
+  });
+
+  // Reveal on scroll (once)
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
