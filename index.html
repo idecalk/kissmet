@@ -57,7 +57,8 @@
     </div>
 
     <figure class="hero-art">
-      <svg class="venn" viewBox="0 0 420 300" role="img" aria-label="Two circles overlapping">
+      <svg class="venn" id="venn" viewBox="0 0 420 300" role="img" aria-labelledby="vennTitle">
+        <title id="vennTitle" data-i18n="art.title">A red circle and a white circle meet and become a heart</title>
         <defs>
           <radialGradient id="gA" cx="38%" cy="32%" r="75%">
             <stop offset="0" stop-color="#e53a50"/>
@@ -67,38 +68,45 @@
             <stop offset="0" stop-color="#ffffff"/>
             <stop offset="1" stop-color="#f4ebe7"/>
           </radialGradient>
-          <radialGradient id="gL" cx="50%" cy="35%" r="70%">
-            <stop offset="0" stop-color="#f9c0cb"/>
-            <stop offset="1" stop-color="#ef93a5"/>
+          <radialGradient id="gL" cx="38%" cy="28%" r="85%">
+            <stop offset="0" stop-color="#fdd5dc"/>
+            <stop offset="0.55" stop-color="#f4a6b4"/>
+            <stop offset="1" stop-color="#e27a91"/>
           </radialGradient>
           <filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
             <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#8e1a2d" flood-opacity="0.13"/>
           </filter>
-          <filter id="glow" x="-30%" y="-30%" width="160%" height="170%">
-            <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#d9536d" flood-opacity="0.35"/>
+          <filter id="glow" x="-40%" y="-40%" width="180%" height="190%">
+            <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#d9536d" flood-opacity="0.4"/>
           </filter>
           <path id="mini" d="M0 -4C1.5 -10 10 -10 10 -3C10 3 4 6 0 10C-4 6 -10 3 -10 -3C-10 -10 -1.5 -10 0 -4Z"/>
         </defs>
-        <g class="c-b"><circle cx="270" cy="150" r="115" fill="url(#gB)" stroke="#ead8d1" stroke-width="1.5" filter="url(#soft)"/></g>
-        <g class="c-a"><circle cx="150" cy="150" r="115" fill="url(#gA)"/></g>
-        <g class="lens">
+        <g id="ripples"></g>
+        <g id="ambient"></g>
+        <g id="cB" class="orb">
+          <circle cx="270" cy="150" r="115" fill="url(#gB)" stroke="#ead8d1" stroke-width="1.5" filter="url(#soft)"/>
+          <text class="lbl lbl-side lbl-on-white" x="320" y="157" text-anchor="middle" data-i18n="art.them">them</text>
+        </g>
+        <g id="cA" class="orb">
+          <circle cx="150" cy="150" r="115" fill="url(#gA)"/>
+          <text class="lbl lbl-side" x="100" y="157" text-anchor="middle" data-i18n="art.you">you</text>
+        </g>
+        <g id="heartMove" class="heart-move">
           <g class="heart">
-            <path class="heart-shape" fill="url(#gL)" filter="url(#glow)" d="M210 51.89C244.17 72.78 265 109.95 265 150C265 190.05 244.17 227.22 210 248.11C175.83 227.22 155 190.05 155 150C155 109.95 175.83 72.78 210 51.89Z">
-              <animate attributeName="d" begin="2s" dur="0.9s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.45 0 0.2 1"
-                values="M210 51.89C244.17 72.78 265 109.95 265 150C265 190.05 244.17 227.22 210 248.11C175.83 227.22 155 190.05 155 150C155 109.95 175.83 72.78 210 51.89Z;M210 110C220 72 290 58 288 122C286 168 236 200 210 238C184 200 134 168 132 122C130 58 200 72 210 110Z"/>
-            </path>
-            <path class="heart-shine" d="M150 110C151 98 158 91 168 89" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+            <path id="heartPath" fill="url(#gL)" filter="url(#glow)" d="M210 51.89C244.17 72.78 265 109.95 265 150C265 190.05 244.17 227.22 210 248.11C175.83 227.22 155 190.05 155 150C155 109.95 175.83 72.78 210 51.89Z"/>
+            <path class="heart-shine" d="M135 98.5C136.25 83.5 145 74.75 157.5 72.25" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+            <text id="heartLabel" class="lbl lbl-mid" x="210" y="160" text-anchor="middle">kissmet</text>
           </g>
         </g>
-        <g class="floats" aria-hidden="true">
-          <use href="#mini" class="float f1" x="168" y="86"/>
-          <use href="#mini" class="float f2" x="252" y="80"/>
-          <use href="#mini" class="float f3" x="212" y="100"/>
-        </g>
-        <text class="lbl lbl-side" x="100" y="157" text-anchor="middle" data-i18n="art.you">you</text>
-        <text class="lbl lbl-side lbl-on-white" x="320" y="157" text-anchor="middle" data-i18n="art.them">them</text>
-        <text class="lbl lbl-mid" x="210" y="157" text-anchor="middle">kissmet</text>
+        <g id="sparks"></g>
       </svg>
+      <div class="art-controls">
+        <span class="hint"><span class="hint-heart" aria-hidden="true">&#9829;</span> <span data-i18n="art.hint">Tap the heart</span></span>
+        <button type="button" class="replay" id="replay">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.34-5.66M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="art.replay">Watch again</span>
+        </button>
+      </div>
       <figcaption class="define">
         <span class="word">kısmet</span>
         <span class="pos" data-i18n="def.pos">noun, from Turkish</span>

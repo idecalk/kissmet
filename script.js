@@ -14,6 +14,9 @@
       'soon': 'Applications opening soon',
       'art.you': 'you',
       'art.them': 'them',
+      'art.title': 'A red circle and a white circle meet and become a heart',
+      'art.hint': 'Tap the heart',
+      'art.replay': 'Watch again',
       'def.pos': 'noun, from Turkish',
       'def.text': 'fate, destiny; the person you were meant to meet.',
       'how.eyebrow': 'How it works',
@@ -67,6 +70,9 @@
       'soon': 'Başvurular yakında açılıyor',
       'art.you': 'sen',
       'art.them': 'o',
+      'art.title': 'Kırmızı ve beyaz iki daire buluşup bir kalbe dönüşüyor',
+      'art.hint': 'Kalbe dokun',
+      'art.replay': 'Tekrar izle',
       'def.pos': 'isim, Türkçe',
       'def.text': 'kader, nasip; karşına çıkması gereken kişi.',
       'how.eyebrow': 'Nasıl çalışır',
@@ -138,15 +144,205 @@
     b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
   });
 
-  // Reduced motion: show the finished heart without morphing
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var heartShape = document.querySelector('.heart-shape');
-    var morph = heartShape && heartShape.querySelector('animate');
-    if (morph) {
-      heartShape.setAttribute('d', morph.getAttribute('values').split(';')[1]);
-      morph.parentNode.removeChild(morph);
+  // Hero: a red and a white circle meet, the pink overlap grows,
+  // the circles fade away and the pink shape becomes a beating heart.
+  (function heroHeart() {
+    var svg = document.getElementById('venn');
+    if (!svg) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var cA = document.getElementById('cA');
+    var cB = document.getElementById('cB');
+    var heartPath = document.getElementById('heartPath');
+    var heartLabel = document.getElementById('heartLabel');
+    var heartMove = document.getElementById('heartMove');
+    var sparks = document.getElementById('sparks');
+    var ambientLayer = document.getElementById('ambient');
+    var ripples = document.getElementById('ripples');
+    var replayBtn = document.getElementById('replay');
+    var art = svg.parentNode;
+    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var canAnimate = typeof svg.animate === 'function';
+
+    var R = 115, CY = 150, START = 72, DURATION = 2800;
+    var COLORS = ['#f4a6b4', '#c8102e', '#ef8fa3', '#e53a50', '#ffffff'];
+
+    // Overlap of the two circles once they touch, as four cubic curves
+    var LENS = [210, 51.89, 244.17, 72.78, 265, 109.95, 265, 150, 265, 190.05, 244.17, 227.22,
+      210, 248.11, 175.83, 227.22, 155, 190.05, 155, 150, 155, 109.95, 175.83, 72.78, 210, 51.89];
+    // Heart with the same structure (so one can morph into the other), scaled up 25%
+    var HEART = [210, 110, 220, 72, 290, 58, 288, 122, 286, 168, 236, 200,
+      210, 238, 184, 200, 134, 168, 132, 122, 130, 58, 200, 72, 210, 110].map(function (v, i) {
+      return i % 2 ? 156 + (v - 156) * 1.25 : 210 + (v - 210) * 1.25;
+    });
+
+    function cubicPath(p) {
+      function pt(i) { return p[i].toFixed(2) + ' ' + p[i + 1].toFixed(2); }
+      var d = 'M' + pt(0);
+      for (var i = 2; i < 26; i += 6) d += 'C' + pt(i) + ' ' + pt(i + 2) + ' ' + pt(i + 4);
+      return d + 'Z';
     }
-  }
+    function mix(a, b, t) { return a.map(function (v, i) { return v + (b[i] - v) * t; }); }
+    function lensArc(off) {
+      var d = 120 + 2 * off;
+      if (d >= 2 * R) return 'M210 150Z';
+      var h = Math.sqrt(R * R - d * d / 4).toFixed(2);
+      var big = d < R ? 1 : 0;
+      return 'M210 ' + (CY - h) + 'A115 115 0 ' + big + ' 1 210 ' + (CY + +h) +
+        'A115 115 0 ' + big + ' 1 210 ' + (CY - h) + 'Z';
+    }
+    function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function span(t, a, b) { return clamp01((t - a) / (b - a)); }
+    function inOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function out(t) { return 1 - Math.pow(1 - t, 3); }
+
+    function render(t) {
+      var meet = inOut(span(t, 0, 1400));        // circles glide together
+      var off = START * (1 - meet);
+      var vanish = out(span(t, 1450, 2150));     // circles fade away
+      var morph = inOut(span(t, 1600, 2650));    // pink overlap becomes a heart
+      var spread = vanish * 22;
+      var shrink = 1 - vanish * 0.14;
+      cA.style.transform = 'translate(' + (-off - spread) + 'px,0px) scale(' + shrink + ')';
+      cB.style.transform = 'translate(' + (off + spread) + 'px,0px) scale(' + shrink + ')';
+      cA.style.opacity = cB.style.opacity = String(1 - vanish);
+      heartPath.setAttribute('d', t < 1400 ? lensArc(off) : cubicPath(mix(LENS, HEART, morph)));
+      heartLabel.style.opacity = String(out(span(t, 900, 1500)));
+    }
+
+    function remover(el) { return function () { if (el.parentNode) el.parentNode.removeChild(el); }; }
+    function mini(layer, x, y, color) {
+      var u = document.createElementNS(NS, 'use');
+      u.setAttribute('href', '#mini');
+      u.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', '#mini');
+      u.setAttribute('x', x);
+      u.setAttribute('y', y);
+      u.setAttribute('fill', color);
+      if (color === '#ffffff') { u.setAttribute('stroke', '#efb3bf'); u.setAttribute('stroke-width', '1'); }
+      u.setAttribute('class', 'mini');
+      layer.appendChild(u);
+      return u;
+    }
+    function ripple() {
+      if (!canAnimate) return;
+      for (var k = 0; k < 2; k++) {
+        var c = document.createElementNS(NS, 'circle');
+        c.setAttribute('cx', 210);
+        c.setAttribute('cy', 158);
+        c.setAttribute('r', 80);
+        c.setAttribute('class', 'ripple');
+        ripples.appendChild(c);
+        c.animate([
+          { transform: 'scale(0.7)', opacity: 0.8 },
+          { transform: 'scale(2.3)', opacity: 0 }
+        ], { duration: 1500, delay: k * 260, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' }).onfinish = remover(c);
+      }
+    }
+    function burst(n) {
+      if (!canAnimate || reduce) return;
+      for (var i = 0; i < n; i++) {
+        var ang = (Math.PI * 2 * i) / n + Math.random() * 0.6;
+        var dist = 120 + Math.random() * 70;
+        var s = 0.7 + Math.random() * 0.8;
+        var rot = (Math.random() - 0.5) * 70;
+        var dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist * 0.8;
+        var u = mini(sparks, 210, 160, COLORS[i % COLORS.length]);
+        u.animate([
+          { transform: 'translate(0px,0px) scale(0.2) rotate(0deg)', opacity: 0 },
+          { transform: 'translate(' + dx * 0.55 + 'px,' + dy * 0.55 + 'px) scale(' + s + ') rotate(' + rot / 2 + 'deg)', opacity: 1, offset: 0.35 },
+          { transform: 'translate(' + dx + 'px,' + (dy - 40) + 'px) scale(' + s * 0.7 + ') rotate(' + rot + 'deg)', opacity: 0 }
+        ], { duration: 1300 + Math.random() * 500, easing: 'cubic-bezier(.15,.7,.3,1)', fill: 'forwards' }).onfinish = remover(u);
+      }
+    }
+    function squeeze() {
+      if (!canAnimate || reduce) return;
+      var base = heartMove.style.transform || 'translate(0px,0px)';
+      heartMove.animate([
+        { transform: base + ' scale(1)' },
+        { transform: base + ' scale(0.9, 1.08)', offset: 0.3 },
+        { transform: base + ' scale(1.12)', offset: 0.6 },
+        { transform: base + ' scale(1)' }
+      ], { duration: 520, easing: 'ease-out' });
+    }
+
+    // Timeline
+    var raf = 0, t0 = 0, popped = false, playing = false;
+    function frame(now) {
+      if (!t0) t0 = now;
+      var t = now - t0;
+      render(t);
+      if (!popped && t >= 2350) { popped = true; ripple(); burst(12); }
+      if (t < DURATION) { raf = requestAnimationFrame(frame); } else { finish(); }
+    }
+    function finish() {
+      render(DURATION);
+      playing = false;
+      svg.classList.add('done');
+    }
+    function play() {
+      if (reduce || !window.requestAnimationFrame) { finish(); return; }
+      cancelAnimationFrame(raf);
+      svg.classList.remove('done', 'excited');
+      popped = false;
+      playing = true;
+      t0 = 0;
+      raf = requestAnimationFrame(frame);
+    }
+
+    // Small hearts drifting up behind the big one
+    var inView = true;
+    function drift() {
+      if (!canAnimate || reduce || !inView || document.hidden || !svg.classList.contains('done')) return;
+      var u = mini(ambientLayer, 150 + Math.random() * 120, 110 + Math.random() * 40,
+        COLORS[Math.floor(Math.random() * COLORS.length)]);
+      var s = 0.45 + Math.random() * 0.55, sway = (Math.random() - 0.5) * 50;
+      u.animate([
+        { transform: 'translate(0px,0px) scale(' + s * 0.5 + ')', opacity: 0 },
+        { opacity: 0.95, offset: 0.2 },
+        { transform: 'translate(' + sway + 'px,-130px) scale(' + s + ') rotate(' + sway / 2 + 'deg)', opacity: 0 }
+      ], { duration: 3400 + Math.random() * 1400, easing: 'ease-out', fill: 'forwards' }).onfinish = remover(u);
+    }
+    setInterval(drift, 850);
+
+    // Interaction: tilt toward the pointer, beat faster on hover, burst on tap
+    if (!reduce) {
+      art.addEventListener('pointermove', function (e) {
+        if (!svg.classList.contains('done')) return;
+        var r = svg.getBoundingClientRect();
+        var px = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+        var py = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
+        svg.style.transform = 'perspective(900px) rotateY(' + (px * 9).toFixed(2) + 'deg) rotateX(' + (-py * 9).toFixed(2) + 'deg)';
+        heartMove.style.transform = 'translate(' + (px * 12).toFixed(1) + 'px,' + (py * 9).toFixed(1) + 'px)';
+      });
+      art.addEventListener('pointerleave', function () {
+        svg.style.transform = '';
+        heartMove.style.transform = '';
+        svg.classList.remove('excited');
+      });
+      heartPath.addEventListener('pointerenter', function () { if (svg.classList.contains('done')) svg.classList.add('excited'); });
+      heartPath.addEventListener('pointerleave', function () { svg.classList.remove('excited'); });
+    }
+    svg.addEventListener('click', function () {
+      if (playing) return;
+      squeeze();
+      burst(14);
+    });
+    if (replayBtn) replayBtn.addEventListener('click', play);
+
+    // Start when the artwork scrolls into view
+    render(0);
+    svg.classList.add('ready');
+    if ('IntersectionObserver' in window) {
+      var started = false;
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          inView = entry.isIntersecting;
+          if (inView && !started) { started = true; play(); }
+        });
+      }, { threshold: 0.35 }).observe(svg);
+    } else {
+      play();
+    }
+  })();
 
   // Nav border once the page scrolls
   var nav = document.querySelector('.nav');
