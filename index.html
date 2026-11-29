@@ -23,8 +23,9 @@
   <div class="wrap nav-inner">
     <a class="brand" href="#top" aria-label="Kissmet">
       <svg class="mark" viewBox="0 0 44 28" aria-hidden="true">
-        <circle cx="15" cy="14" r="11" fill="#b3233a"/>
-        <circle cx="29" cy="14" r="11" fill="#1f7f80" style="mix-blend-mode:multiply"/>
+        <circle cx="29" cy="14" r="11" fill="#fff" stroke="#e3cfc8"/>
+        <circle cx="15" cy="14" r="11" fill="#c8102e"/>
+        <path d="M22 5.52A11 11 0 0 1 22 22.48A11 11 0 0 1 22 5.52Z" fill="#f4a6b4"/>
       </svg>
       <span>kissmet</span>
     </a>
@@ -59,20 +60,27 @@
       <svg class="venn" viewBox="0 0 420 300" role="img" aria-label="Two circles overlapping">
         <defs>
           <radialGradient id="gA" cx="38%" cy="32%" r="75%">
-            <stop offset="0" stop-color="#d4495e"/>
-            <stop offset="1" stop-color="#a11d33"/>
+            <stop offset="0" stop-color="#e53a50"/>
+            <stop offset="1" stop-color="#b80e2a"/>
           </radialGradient>
-          <radialGradient id="gB" cx="62%" cy="32%" r="75%">
-            <stop offset="0" stop-color="#35a2a1"/>
-            <stop offset="1" stop-color="#166667"/>
+          <radialGradient id="gB" cx="62%" cy="30%" r="80%">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset="1" stop-color="#f4ebe7"/>
           </radialGradient>
+          <radialGradient id="gL" cx="50%" cy="35%" r="70%">
+            <stop offset="0" stop-color="#f9c0cb"/>
+            <stop offset="1" stop-color="#ef93a5"/>
+          </radialGradient>
+          <filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+            <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#8e1a2d" flood-opacity="0.13"/>
+          </filter>
           <clipPath id="clipA"><circle cx="150" cy="150" r="115"/></clipPath>
         </defs>
+        <g class="c-b"><circle cx="270" cy="150" r="115" fill="url(#gB)" stroke="#ead8d1" stroke-width="1.5" filter="url(#soft)"/></g>
         <g class="c-a"><circle cx="150" cy="150" r="115" fill="url(#gA)"/></g>
-        <g class="c-b"><circle cx="270" cy="150" r="115" fill="url(#gB)"/></g>
-        <g class="lens"><circle cx="270" cy="150" r="115" fill="#3a1630" clip-path="url(#clipA)"/></g>
+        <g class="lens"><circle cx="270" cy="150" r="115" fill="url(#gL)" clip-path="url(#clipA)"/></g>
         <text class="lbl lbl-side" x="100" y="157" text-anchor="middle" data-i18n="art.you">you</text>
-        <text class="lbl lbl-side" x="320" y="157" text-anchor="middle" data-i18n="art.them">them</text>
+        <text class="lbl lbl-side lbl-on-white" x="320" y="157" text-anchor="middle" data-i18n="art.them">them</text>
         <text class="lbl lbl-mid" x="210" y="157" text-anchor="middle">kissmet</text>
       </svg>
       <figcaption class="define">
@@ -125,12 +133,12 @@
           <p data-i18n="approach.p1.d">Lasting relationships are built on compatible values and personalities. That is where we start, not with a photo.</p>
         </article>
         <article class="pillar reveal">
-          <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="24" r="11" fill="#d4495e"/><circle cx="30" cy="24" r="11" fill="#35a2a1" style="mix-blend-mode:screen"/></svg>
+          <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="30" cy="24" r="11" fill="#fff"/><circle cx="18" cy="24" r="11" fill="#e53a50"/><path d="M24 14.78A11 11 0 0 1 24 33.22A11 11 0 0 1 24 14.78Z" fill="#f4a6b4"/></svg>
           <h3 data-i18n="approach.p2.t">People and technology together</h3>
           <p data-i18n="approach.p2.d">Psychologists bring empathy and judgment. Our algorithm and AI bring scale and precision. Together they see more than either could alone.</p>
         </article>
         <article class="pillar reveal">
-          <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c-7 8-10 13-10 19a10 10 0 0 0 20 0c0-6-3-11-10-19Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="27" r="5" fill="#35a2a1"/></svg>
+          <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c-7 8-10 13-10 19a10 10 0 0 0 20 0c0-6-3-11-10-19Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="27" r="5" fill="#f4a6b4"/></svg>
           <h3 data-i18n="approach.p3.t">Rooted in culture</h3>
           <p data-i18n="approach.p3.d">Family, language, traditions and the in between life abroad all matter. Kissmet understands them because we live them too.</p>
         </article>
@@ -188,8 +196,9 @@
   <section class="closing">
     <div class="wrap">
       <svg class="closing-mark" viewBox="0 0 88 56" aria-hidden="true">
-        <circle cx="30" cy="28" r="22" fill="#b3233a"/>
-        <circle cx="58" cy="28" r="22" fill="#1f7f80" style="mix-blend-mode:multiply"/>
+        <circle cx="58" cy="28" r="22" fill="#fff" stroke="#e3cfc8"/>
+        <circle cx="30" cy="28" r="22" fill="#c8102e"/>
+        <path d="M44 11.03A22 22 0 0 1 44 44.97A22 22 0 0 1 44 11.03Z" fill="#f4a6b4"/>
       </svg>
       <h2 data-i18n="closing.title">Your kısmet might be closer than you think.</h2>
       <span class="soon"><span class="dot" aria-hidden="true"></span><span data-i18n="soon">Applications opening soon</span></span>
@@ -202,8 +211,9 @@
   <div class="wrap footer-inner">
     <span class="brand small">
       <svg class="mark" viewBox="0 0 44 28" aria-hidden="true">
-        <circle cx="15" cy="14" r="11" fill="#b3233a"/>
-        <circle cx="29" cy="14" r="11" fill="#1f7f80" style="mix-blend-mode:multiply"/>
+        <circle cx="29" cy="14" r="11" fill="#fff" stroke="#e3cfc8"/>
+        <circle cx="15" cy="14" r="11" fill="#c8102e"/>
+        <path d="M22 5.52A11 11 0 0 1 22 22.48A11 11 0 0 1 22 5.52Z" fill="#f4a6b4"/>
       </svg>
       <span>kissmet</span>
     </span>
