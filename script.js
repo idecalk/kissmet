@@ -163,12 +163,13 @@
     var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var canAnimate = typeof svg.animate === 'function';
 
-    var R = 115, CY = 150, START = 72, DURATION = 2800;
+    // S0: half the distance between the circle centres at the start (apart, not touching)
+    var R = 115, CY = 150, S0 = 132, DURATION = 4100;
     var COLORS = ['#f4a6b4', '#c8102e', '#ef8fa3', '#e53a50', '#ffffff'];
 
-    // Overlap of the two circles once they touch, as four cubic curves
-    var LENS = [210, 51.89, 244.17, 72.78, 265, 109.95, 265, 150, 265, 190.05, 244.17, 227.22,
-      210, 248.11, 175.83, 227.22, 155, 190.05, 155, 150, 155, 109.95, 175.83, 72.78, 210, 51.89];
+    // When the circles have fully merged, the pink overlap is a whole circle (four cubic curves)
+    var CIRCLE = [210, 35, 273.51, 35, 325, 86.49, 325, 150, 325, 213.51, 273.51, 265,
+      210, 265, 146.49, 265, 95, 213.51, 95, 150, 95, 86.49, 146.49, 35, 210, 35];
     // Heart with the same structure (so one can morph into the other), scaled up 25%
     var HEART = [210, 110, 220, 72, 290, 58, 288, 122, 286, 168, 236, 200,
       210, 238, 184, 200, 134, 168, 132, 122, 130, 58, 200, 72, 210, 110].map(function (v, i) {
@@ -182,31 +183,38 @@
       return d + 'Z';
     }
     function mix(a, b, t) { return a.map(function (v, i) { return v + (b[i] - v) * t; }); }
-    function lensArc(off) {
-      var d = 120 + 2 * off;
-      if (d >= 2 * R) return 'M210 150Z';
-      var h = Math.sqrt(R * R - d * d / 4).toFixed(2);
-      var big = d < R ? 1 : 0;
-      return 'M210 ' + (CY - h) + 'A115 115 0 ' + big + ' 1 210 ' + (CY + +h) +
-        'A115 115 0 ' + big + ' 1 210 ' + (CY - h) + 'Z';
+    // Pink overlap of two circles whose centres are 2*s apart (both arcs are always minor arcs)
+    function lensAt(s) {
+      if (s >= R) return 'M210 150Z';
+      var h = Math.sqrt(R * R - s * s);
+      var top = (CY - h).toFixed(2), bottom = (CY + h).toFixed(2);
+      return 'M210 ' + top + 'A115 115 0 0 1 210 ' + bottom + 'A115 115 0 0 1 210 ' + top + 'Z';
     }
     function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
     function span(t, a, b) { return clamp01((t - a) / (b - a)); }
     function inOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
     function out(t) { return 1 - Math.pow(1 - t, 3); }
 
+    // 0-0.4s apart, 0.4-2.6s the circles slide fully onto each other (red + white = pink),
+    // 2.5-2.9s what is left of them fades, 2.95-3.95s the pink circle becomes a heart.
     function render(t) {
-      var meet = inOut(span(t, 0, 1400));        // circles glide together
-      var off = START * (1 - meet);
-      var vanish = out(span(t, 1450, 2150));     // circles fade away
-      var morph = inOut(span(t, 1600, 2650));    // pink overlap becomes a heart
-      var spread = vanish * 22;
-      var shrink = 1 - vanish * 0.14;
-      cA.style.transform = 'translate(' + (-off - spread) + 'px,0px) scale(' + shrink + ')';
-      cB.style.transform = 'translate(' + (off + spread) + 'px,0px) scale(' + shrink + ')';
-      cA.style.opacity = cB.style.opacity = String(1 - vanish);
-      heartPath.setAttribute('d', t < 1400 ? lensArc(off) : cubicPath(mix(LENS, HEART, morph)));
-      heartLabel.style.opacity = String(out(span(t, 900, 1500)));
+      var merge = inOut(span(t, 400, 2600));
+      var s = S0 * (1 - merge);
+      cA.style.transform = 'translate(' + (60 - s).toFixed(2) + 'px,0px)';
+      cB.style.transform = 'translate(' + (s - 60).toFixed(2) + 'px,0px)';
+      cA.style.opacity = cB.style.opacity = String(1 - out(span(t, 2500, 2900)));
+      var morph = inOut(span(t, 2950, 3950));
+      heartPath.setAttribute('d', t < 2600 ? lensAt(s) : cubicPath(mix(CIRCLE, HEART, morph)));
+      heartLabel.style.opacity = String(out(span(t, 1500, 2200)));
+    }
+    function wobble() {
+      if (!canAnimate) return;
+      heartMove.animate([
+        { transform: 'scale(1)' },
+        { transform: 'scale(1.07, 0.93)', offset: 0.35 },
+        { transform: 'scale(0.97, 1.03)', offset: 0.7 },
+        { transform: 'scale(1)' }
+      ], { duration: 480, easing: 'ease-out' });
     }
 
     function remover(el) { return function () { if (el.parentNode) el.parentNode.removeChild(el); }; }
@@ -265,12 +273,13 @@
     }
 
     // Timeline
-    var raf = 0, t0 = 0, popped = false, playing = false;
+    var raf = 0, t0 = 0, popped = false, wobbled = false, playing = false;
     function frame(now) {
       if (!t0) t0 = now;
       var t = now - t0;
       render(t);
-      if (!popped && t >= 2350) { popped = true; ripple(); burst(12); }
+      if (!wobbled && t >= 2600) { wobbled = true; wobble(); }
+      if (!popped && t >= 3850) { popped = true; ripple(); burst(12); }
       if (t < DURATION) { raf = requestAnimationFrame(frame); } else { finish(); }
     }
     function finish() {
@@ -283,6 +292,7 @@
       cancelAnimationFrame(raf);
       svg.classList.remove('done', 'excited');
       popped = false;
+      wobbled = false;
       playing = true;
       t0 = 0;
       raf = requestAnimationFrame(frame);
