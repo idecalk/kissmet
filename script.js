@@ -162,7 +162,7 @@
 
     // S0: half the distance between the circle centres at the start (apart, not touching)
     // FORM_END: the heart is complete; HOLD: how long it beats before it pops
-    var R = 115, CY = 150, S0 = 132, FORM_END = 4000, HOLD = 2400;
+    var R = 115, CY = 150, S0 = 132, FORM_END = 4000, HOLD = 700;
     var COLORS = ['#f4a6b4', '#c8102e', '#ef8fa3', '#e53a50', '#ffffff'];
 
     // When the circles have fully merged, the pink overlap is a whole circle (four cubic curves)
@@ -330,7 +330,7 @@
       if (phase !== 'heart' || reduce || !canAnimate) return;
       phase = 'popping';
       clearTimeout(holdTimer);
-      // Inflate like a gum bubble: stretch and wobble bigger and bigger, then burst at once
+      // Inflate quickly like a gum bubble: stretch and wobble bigger, then burst at once
       var inflate = heartBeat.animate([
         { transform: 'scale(1)', opacity: 1 },
         { transform: 'scale(1.12, 1.05)', offset: 0.2 },
@@ -339,16 +339,16 @@
         { transform: 'scale(1.28, 1.38)', offset: 0.76 },
         { transform: 'scale(1.48)', opacity: 1, offset: 0.97 },
         { transform: 'scale(1.52)', opacity: 0 }
-      ], { duration: 1200, easing: 'ease-in', fill: 'forwards' });
+      ], { duration: 650, easing: 'ease-in', fill: 'forwards' });
       setTimeout(function () {
         svg.classList.remove('done', 'excited');
         gumBurst();
-      }, 1165);
+      }, 630);
       setTimeout(function () {
         render(0);
         inflate.cancel();
         play();
-      }, 1165 + 1750);
+      }, 630 + 1750);
     }
 
     // Small hearts drifting up behind the big one while it beats
