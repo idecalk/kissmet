@@ -150,6 +150,20 @@ a { color: inherit; }
 .heart-shine { opacity: 0; pointer-events: none; transition: opacity .7s ease .15s; }
 .venn.done .heart-shine { opacity: .75; }
 .mini, .gum { pointer-events: none; }
+.pop-word {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 46px;
+  fill: var(--flag);
+  stroke: #fff;
+  stroke-width: 6px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  transform-box: fill-box;
+  transform-origin: center;
+  pointer-events: none;
+}
 
 .art-controls {
   display: flex;

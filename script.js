@@ -162,7 +162,7 @@
 
     // S0: half the distance between the circle centres at the start (apart, not touching)
     // FORM_END: the heart is complete; HOLD: how long it beats before it pops
-    var R = 115, CY = 150, S0 = 132, FORM_END = 4000, HOLD = 2600;
+    var R = 115, CY = 150, S0 = 132, FORM_END = 4000, HOLD = 2400;
     var COLORS = ['#f4a6b4', '#c8102e', '#ef8fa3', '#e53a50', '#ffffff'];
 
     // When the circles have fully merged, the pink overlap is a whole circle (four cubic curves)
@@ -230,14 +230,15 @@
       layer.appendChild(u);
       return u;
     }
-    // Bubble gum pop: shreds of pink gum fly off the heart's outline, then snap back
-    // to the middle and sag a little, the way a popped gum bubble collapses.
+    // Bubble gum pop: the bubble bursts into sticky pink shreds that fly out hard,
+    // recoil a little like stretchy gum, then droop down and fade.
     var GUM = [
       'M-12 -6C-6 -14 8 -13 13 -6C17 0 12 9 4 9C-2 9 -4 14 -10 12C-16 10 -16 0 -12 -6Z',
       'M-16 -2C-12 -8 -2 -6 4 -8C10 -10 17 -6 16 0C15 6 7 5 1 7C-6 9 -18 6 -16 -2Z',
       'M-6 -12C2 -15 10 -8 9 -1C8 6 12 12 5 14C-2 16 -4 8 -8 4C-13 -1 -13 -9 -6 -12Z'
     ];
-    var POP_SCALE = 1.38, CX = 210, CYH = 168;  // heart's scale and centre at the moment it pops
+    var GUM_COLORS = ['#f190a5', '#f6b3c0', '#e8778f'];
+    var POP_SCALE = 1.48, CX = 210, CYH = 168;  // heart's scale and centre at the moment it pops
     function heartOutline(perSegment) {
       var pts = [];
       for (var seg = 0; seg < 4; seg++) {
@@ -256,27 +257,57 @@
       return 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + r.toFixed(0) +
         'deg) scale(' + sx.toFixed(2) + ',' + sy.toFixed(2) + ')';
     }
+    function shred(px, py, dx, dy, i) {
+      var ang = Math.atan2(dy, dx) * 180 / Math.PI;
+      var size = 1.3 + Math.random() * 0.9;
+      var dist = 80 + Math.random() * 75;
+      var fall = 70 + Math.random() * 70;
+      var rot = (Math.random() - 0.5) * 100;
+      var ex = px + dx * dist, ey = py + dy * dist;
+      var el = document.createElementNS(NS, 'path');
+      el.setAttribute('d', GUM[i % GUM.length]);
+      el.setAttribute('fill', GUM_COLORS[i % GUM_COLORS.length]);
+      el.setAttribute('class', 'gum');
+      sparks.appendChild(el);
+      el.animate([
+        { transform: tf(px, py, ang, size * 0.6, size * 0.6), opacity: 1, easing: 'cubic-bezier(.05,.9,.2,1)' },
+        { transform: tf(ex, ey, ang + rot * 0.4, size * 1.5, size * 0.7), opacity: 1, offset: 0.16, easing: 'ease-out' },
+        { transform: tf(ex - dx * 9, ey - dy * 9 + 4, ang + rot * 0.6, size * 0.9, size * 1.15), opacity: 1, offset: 0.3, easing: 'ease-in-out' },
+        { transform: tf(ex - dx * 4, ey + fall * 0.35, ang + rot * 0.8, size, size * 1.05), opacity: 1, offset: 0.6, easing: 'ease-in' },
+        { transform: tf(ex, ey + fall, ang + rot, size * 0.7, size * 1.25), opacity: 0 }
+      ], { duration: 1400 + Math.random() * 300, fill: 'forwards' }).onfinish = remover(el);
+    }
     function gumBurst() {
-      heartOutline(4).forEach(function (pt, i) {
+      var i = 0;
+      heartOutline(5).forEach(function (pt) {
         var px = CX + (pt[0] - CX) * POP_SCALE, py = CYH + (pt[1] - CYH) * POP_SCALE;
         var dx = px - CX, dy = py - CYH, len = Math.sqrt(dx * dx + dy * dy) || 1;
-        dx /= len; dy /= len;
-        var ang = Math.atan2(dy, dx) * 180 / Math.PI + 90;
-        var size = 1.25 + Math.random() * 0.8;
-        var fling = 24 + Math.random() * 22;
-        var shred = document.createElementNS(NS, 'path');
-        shred.setAttribute('d', GUM[i % GUM.length]);
-        shred.setAttribute('fill', i % 3 ? '#f190a5' : '#f6b3c0');
-        shred.setAttribute('class', 'gum');
-        sparks.appendChild(shred);
-        shred.animate([
-          { transform: tf(px, py, ang, size * 1.1, size * 0.5), opacity: 1, easing: 'cubic-bezier(.1,.9,.3,1)' },
-          { transform: tf(px + dx * fling, py + dy * fling, ang + 15, size * 1.35, size * 0.75), opacity: 1, offset: 0.14, easing: 'cubic-bezier(.5,0,.5,1)' },
-          { transform: tf(px + dx * fling * 0.4, py + dy * fling * 0.4 + 8, ang + 5, size * 0.95, size * 1.1), opacity: 1, offset: 0.36, easing: 'cubic-bezier(.6,0,.4,1)' },
-          { transform: tf(CX + (px - CX) * 0.45, CYH + (py - CYH) * 0.45 + 16, ang, size * 0.75, size * 0.8), opacity: 1, offset: 0.68, easing: 'ease-in' },
-          { transform: tf(CX, CYH + 10, ang, size * 0.2, size * 0.2), opacity: 0 }
-        ], { duration: 1250 + Math.random() * 150, fill: 'forwards' }).onfinish = remover(shred);
+        shred(px, py, dx / len, dy / len, i++);
       });
+      for (var k = 0; k < 8; k++) {
+        var a2 = Math.random() * Math.PI * 2, r2 = 20 + Math.random() * 60;
+        shred(CX + Math.cos(a2) * r2, CYH + Math.sin(a2) * r2, Math.cos(a2), Math.sin(a2), i++);
+      }
+      // a quick "pop!" and a small shake so the burst reads at a glance
+      var word = document.createElementNS(NS, 'text');
+      word.setAttribute('x', CX);
+      word.setAttribute('y', CYH + 14);
+      word.setAttribute('text-anchor', 'middle');
+      word.setAttribute('class', 'pop-word');
+      word.textContent = 'pop!';
+      sparks.appendChild(word);
+      word.animate([
+        { transform: 'scale(0.3) rotate(-8deg)', opacity: 0 },
+        { transform: 'scale(1.2) rotate(-4deg)', opacity: 1, offset: 0.25 },
+        { transform: 'scale(1) rotate(-6deg) translateY(-6px)', opacity: 1, offset: 0.55 },
+        { transform: 'scale(1.05) rotate(-6deg) translateY(-16px)', opacity: 0 }
+      ], { duration: 900, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' }).onfinish = remover(word);
+      try {
+        svg.animate([
+          { translate: '0px 0px' }, { translate: '-6px 2px' }, { translate: '6px -2px' },
+          { translate: '-3px 1px' }, { translate: '0px 0px' }
+        ], { duration: 260, easing: 'ease-out' });
+      } catch (e) {}
     }
 
     // Loop: form the heart, let it beat, pop it like gum, start again
@@ -312,25 +343,25 @@
       if (phase !== 'heart' || reduce || !canAnimate) return;
       phase = 'popping';
       clearTimeout(holdTimer);
-      // Inflate like a gum bubble: stretch, wobble, grow thin, then pop
+      // Inflate like a gum bubble: stretch and wobble bigger and bigger, then burst at once
       var inflate = heartBeat.animate([
         { transform: 'scale(1)', opacity: 1 },
-        { transform: 'scale(1.1, 1.04)', offset: 0.18 },
-        { transform: 'scale(1.08, 1.14)', offset: 0.36 },
-        { transform: 'scale(1.24, 1.18)', offset: 0.56 },
-        { transform: 'scale(1.22, 1.3)', offset: 0.74 },
-        { transform: 'scale(1.38)', opacity: 0.92, offset: 0.95 },
-        { transform: 'scale(1.42)', opacity: 0 }
-      ], { duration: 1100, easing: 'ease-in-out', fill: 'forwards' });
+        { transform: 'scale(1.12, 1.05)', offset: 0.2 },
+        { transform: 'scale(1.1, 1.18)', offset: 0.38 },
+        { transform: 'scale(1.3, 1.24)', offset: 0.58 },
+        { transform: 'scale(1.28, 1.38)', offset: 0.76 },
+        { transform: 'scale(1.48)', opacity: 1, offset: 0.97 },
+        { transform: 'scale(1.52)', opacity: 0 }
+      ], { duration: 1200, easing: 'ease-in', fill: 'forwards' });
       setTimeout(function () {
         svg.classList.remove('done', 'excited');
         gumBurst();
-      }, 1040);
+      }, 1165);
       setTimeout(function () {
         render(0);
         inflate.cancel();
         play();
-      }, 1040 + 1400);
+      }, 1165 + 1750);
     }
 
     // Small hearts drifting up behind the big one while it beats
