@@ -413,8 +413,8 @@
   (function waitlist() {
     var forms = Array.prototype.slice.call(document.querySelectorAll('form.join'));
     if (!forms.length) return;
-    var ENDPOINT = 'https://formsubmit.co/ajax/' + ['idilecealkan', 'college.harvard.edu'].join('@');
-    var JOINED = 'kissmet-joined';
+    var ENDPOINT = 'https://formsubmit.co/ajax/' + ['idecalk', 'gmail.com'].join('@');
+    var JOINED = 'kissmet-joined-2';   // new key after the inbox changed, so the form shows again
     var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     function setMsg(form, key) {
       var m = form.querySelector('.join-msg');
