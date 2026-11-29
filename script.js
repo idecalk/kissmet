@@ -277,7 +277,60 @@
         { transform: tf(ex, ey + fall, ang + rot, size * 0.7, size * 1.25), opacity: 0 }
       ], { duration: 1400 + Math.random() * 300, fill: 'forwards' }).onfinish = remover(el);
     }
+    // The letters of "kissmet" burst out of the popped bubble and float down like leaves
+    function leafLetters() {
+      var text = heartLabel.textContent;
+      var GROUND = 284;
+      for (var i = 0; i < text.length; i++) {
+        var cx, base = 160;
+        try {
+          var box = heartLabel.getExtentOfChar(i);
+          cx = box.x + box.width / 2;
+        } catch (e) {
+          cx = CX + (i - (text.length - 1) / 2) * 10;
+        }
+        // where the letter sits on the inflated bubble at the moment it pops
+        var x0 = CX + (cx - CX) * POP_SCALE, y0 = CYH + (base - CYH) * POP_SCALE;
+        var letter = document.createElementNS(NS, 'text');
+        letter.textContent = text.charAt(i);
+        letter.setAttribute('x', 0);
+        letter.setAttribute('y', 0);
+        letter.setAttribute('text-anchor', 'middle');
+        letter.setAttribute('class', 'leaf-letter');
+        sparks.appendChild(letter);
+
+        var ground = GROUND + Math.random() * 10;
+        var topX = x0 + (x0 - CX) * 0.35 + (Math.random() - 0.5) * 30;
+        var topY = y0 - (35 + Math.random() * 35);
+        var swayA = 24 + Math.random() * 18, swayF = 1.3 + Math.random() * 0.8, phase = Math.random() * Math.PI * 2;
+        var drift = (Math.random() - 0.5) * 70, flutter = 32 + Math.random() * 20;
+        var restTilt = (Math.random() - 0.5) * 50;
+        var frames = [
+          { transform: tf(x0, y0, 0, 1, 1), opacity: 1, offset: 0, easing: 'cubic-bezier(.1,.8,.3,1)' },
+          { transform: tf(topX, topY, (Math.random() - 0.5) * 40, 1.15, 1.15), opacity: 1, offset: 0.1, easing: 'ease-in-out' }
+        ];
+        var STEPS = 14, FALL_END = 0.84;
+        for (var k = 1; k <= STEPS; k++) {
+          var f = k / STEPS, wave = phase + f * swayF * Math.PI * 2;
+          frames.push({
+            transform: tf(
+              topX + drift * f + swayA * Math.sin(wave) * (1 - f * 0.4),
+              topY + (ground - topY) * f,
+              k === STEPS ? restTilt : flutter * Math.sin(wave + 0.6),
+              1, 1),
+            opacity: 1,
+            offset: 0.1 + (FALL_END - 0.1) * f,
+            easing: 'ease-in-out'
+          });
+        }
+        var landed = frames[frames.length - 1].transform;
+        frames.push({ transform: landed, opacity: 1, offset: 0.93 });
+        frames.push({ transform: landed, opacity: 0, offset: 1 });
+        letter.animate(frames, { duration: 6200 + Math.random() * 700, delay: i * 45, fill: 'both' }).onfinish = remover(letter);
+      }
+    }
     function gumBurst() {
+      leafLetters();
       var i = 0;
       heartOutline(5).forEach(function (pt) {
         var px = CX + (pt[0] - CX) * POP_SCALE, py = CYH + (pt[1] - CYH) * POP_SCALE;
@@ -348,7 +401,7 @@
         render(0);
         inflate.cancel();
         play();
-      }, 630 + 1750);
+      }, 630 + 5700);
     }
 
     // Small hearts drifting up behind the big one while it beats

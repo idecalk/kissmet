@@ -150,6 +150,15 @@ a { color: inherit; }
 .heart-shine { opacity: 0; pointer-events: none; transition: opacity .7s ease .15s; }
 .venn.done .heart-shine { opacity: .75; }
 .mini, .gum { pointer-events: none; }
+.leaf-letter {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 500;
+  fill: var(--nar-deep);
+  transform-box: fill-box;
+  transform-origin: center;
+  pointer-events: none;
+}
 
 .art-controls {
   display: flex;
