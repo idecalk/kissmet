@@ -138,6 +138,16 @@
     b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
   });
 
+  // Reduced motion: show the finished heart without morphing
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var heartShape = document.querySelector('.heart-shape');
+    var morph = heartShape && heartShape.querySelector('animate');
+    if (morph) {
+      heartShape.setAttribute('d', morph.getAttribute('values').split(';')[1]);
+      morph.parentNode.removeChild(morph);
+    }
+  }
+
   // Nav border once the page scrolls
   var nav = document.querySelector('.nav');
   function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 8); }

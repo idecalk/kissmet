@@ -133,6 +133,33 @@ a { color: inherit; }
 @keyframes drift-b { from { transform: translateX(46px); } to { transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
+/* Heart: the pink overlap morphs into a heart (SVG animate, 2s), then beats */
+.heart { transform-box: fill-box; transform-origin: 50% 55%; }
+.js .heart { animation: beat 2.4s ease-in-out 3s infinite; }
+@keyframes beat {
+  0%, 45%, 100% { transform: scale(1); }
+  12% { transform: scale(1.08); }
+  24% { transform: scale(1.01); }
+  34% { transform: scale(1.05); }
+}
+.heart-shine { opacity: 0.7; }
+.js .heart-shine { animation: shine 0.6s ease-out 2.8s both; }
+@keyframes shine { from { opacity: 0; } to { opacity: 0.7; } }
+
+.float { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.f1 { fill: var(--pink); }
+.f2 { fill: var(--flag); }
+.f3 { fill: #ffffff; }
+.js .float { animation: floaty 3.6s ease-out infinite; }
+.js .f1 { animation-delay: 3.3s; }
+.js .f2 { animation-delay: 4.5s; }
+.js .f3 { animation-delay: 5.7s; }
+@keyframes floaty {
+  0% { opacity: 0; transform: translateY(0) scale(0.5) rotate(0deg); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-80px) scale(1.1) rotate(-12deg); }
+}
+
 .define {
   margin: 28px auto 0;
   max-width: 320px;
@@ -242,5 +269,7 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .c-a, .js .c-b, .js .lens, .js .lbl, .dot { animation: none; }
+  .js .heart, .js .heart-shine, .js .float { animation: none; }
+  .js .heart-shine { opacity: 0.7; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
 }
