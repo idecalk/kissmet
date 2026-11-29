@@ -81,7 +81,6 @@
           </filter>
           <path id="mini" d="M0 -4C1.5 -10 10 -10 10 -3C10 3 4 6 0 10C-4 6 -10 3 -10 -3C-10 -10 -1.5 -10 0 -4Z"/>
         </defs>
-        <g id="ripples"></g>
         <g id="ambient"></g>
         <g id="cB" class="orb">
           <circle cx="270" cy="150" r="115" fill="url(#gB)" stroke="#ead8d1" stroke-width="1.5" filter="url(#soft)"/>
@@ -92,7 +91,7 @@
           <text class="lbl lbl-side" x="100" y="157" text-anchor="middle" data-i18n="art.you">you</text>
         </g>
         <g id="heartMove" class="heart-move">
-          <g class="heart">
+          <g id="heartBeat" class="heart">
             <path id="heartPath" fill="url(#gL)" filter="url(#glow)" d="M210 51.89C244.17 72.78 265 109.95 265 150C265 190.05 244.17 227.22 210 248.11C175.83 227.22 155 190.05 155 150C155 109.95 175.83 72.78 210 51.89Z"/>
             <path class="heart-shine" d="M135 98.5C136.25 83.5 145 74.75 157.5 72.25" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
             <text id="heartLabel" class="lbl lbl-mid" x="210" y="160" text-anchor="middle">kissmet</text>
@@ -101,11 +100,7 @@
         <g id="sparks"></g>
       </svg>
       <div class="art-controls">
-        <span class="hint"><span class="hint-heart" aria-hidden="true">&#9829;</span> <span data-i18n="art.hint">Tap the heart</span></span>
-        <button type="button" class="replay" id="replay">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.34-5.66M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span data-i18n="art.replay">Watch again</span>
-        </button>
+        <span class="hint"><span class="hint-heart" aria-hidden="true">&#9829;</span> <span data-i18n="art.hint">Tap the heart to pop it</span></span>
       </div>
       <figcaption class="define">
         <span class="word">kısmet</span>

@@ -15,8 +15,7 @@
       'art.you': 'you',
       'art.them': 'them',
       'art.title': 'A red circle and a white circle meet and become a heart',
-      'art.hint': 'Tap the heart',
-      'art.replay': 'Watch again',
+      'art.hint': 'Tap the heart to pop it',
       'def.pos': 'noun, from Turkish',
       'def.text': 'fate, destiny; the person you were meant to meet.',
       'how.eyebrow': 'How it works',
@@ -71,8 +70,7 @@
       'art.you': 'sen',
       'art.them': 'o',
       'art.title': 'Kırmızı ve beyaz iki daire buluşup bir kalbe dönüşüyor',
-      'art.hint': 'Kalbe dokun',
-      'art.replay': 'Tekrar izle',
+      'art.hint': 'Patlatmak için kalbe dokun',
       'def.pos': 'isim, Türkçe',
       'def.text': 'kader, nasip; karşına çıkması gereken kişi.',
       'how.eyebrow': 'Nasıl çalışır',
@@ -155,16 +153,16 @@
     var heartPath = document.getElementById('heartPath');
     var heartLabel = document.getElementById('heartLabel');
     var heartMove = document.getElementById('heartMove');
+    var heartBeat = document.getElementById('heartBeat');
     var sparks = document.getElementById('sparks');
     var ambientLayer = document.getElementById('ambient');
-    var ripples = document.getElementById('ripples');
-    var replayBtn = document.getElementById('replay');
     var art = svg.parentNode;
     var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var canAnimate = typeof svg.animate === 'function';
 
     // S0: half the distance between the circle centres at the start (apart, not touching)
-    var R = 115, CY = 150, S0 = 132, DURATION = 4100;
+    // FORM_END: the heart is complete; HOLD: how long it beats before it pops
+    var R = 115, CY = 150, S0 = 132, FORM_END = 4000, HOLD = 2600;
     var COLORS = ['#f4a6b4', '#c8102e', '#ef8fa3', '#e53a50', '#ffffff'];
 
     // When the circles have fully merged, the pink overlap is a whole circle (four cubic curves)
@@ -195,14 +193,16 @@
     function inOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
     function out(t) { return 1 - Math.pow(1 - t, 3); }
 
-    // 0-0.4s apart, 0.4-2.6s the circles slide fully onto each other (red + white = pink),
-    // 2.5-2.9s what is left of them fades, 2.95-3.95s the pink circle becomes a heart.
+    // 0-0.4s the circles fade in apart, 0.4-2.6s they slide fully onto each other
+    // (red + white = pink), 2.5-2.9s what is left of them fades, 2.95-3.95s the pink
+    // circle becomes a heart.
     function render(t) {
       var merge = inOut(span(t, 400, 2600));
       var s = S0 * (1 - merge);
-      cA.style.transform = 'translate(' + (60 - s).toFixed(2) + 'px,0px)';
-      cB.style.transform = 'translate(' + (s - 60).toFixed(2) + 'px,0px)';
-      cA.style.opacity = cB.style.opacity = String(1 - out(span(t, 2500, 2900)));
+      var appear = out(span(t, 0, 400));
+      cA.style.transform = 'translate(' + (60 - s).toFixed(2) + 'px,0px) scale(' + (0.9 + 0.1 * appear).toFixed(3) + ')';
+      cB.style.transform = 'translate(' + (s - 60).toFixed(2) + 'px,0px) scale(' + (0.9 + 0.1 * appear).toFixed(3) + ')';
+      cA.style.opacity = cB.style.opacity = String(appear * (1 - out(span(t, 2500, 2900))));
       var morph = inOut(span(t, 2950, 3950));
       heartPath.setAttribute('d', t < 2600 ? lensAt(s) : cubicPath(mix(CIRCLE, HEART, morph)));
       heartLabel.style.opacity = String(out(span(t, 1500, 2200)));
@@ -230,78 +230,112 @@
       layer.appendChild(u);
       return u;
     }
-    function ripple() {
-      if (!canAnimate) return;
-      for (var k = 0; k < 2; k++) {
-        var c = document.createElementNS(NS, 'circle');
-        c.setAttribute('cx', 210);
-        c.setAttribute('cy', 158);
-        c.setAttribute('r', 80);
-        c.setAttribute('class', 'ripple');
-        ripples.appendChild(c);
-        c.animate([
-          { transform: 'scale(0.7)', opacity: 0.8 },
-          { transform: 'scale(2.3)', opacity: 0 }
-        ], { duration: 1500, delay: k * 260, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' }).onfinish = remover(c);
+    // Bubble gum pop: shreds of pink gum fly off the heart's outline, then snap back
+    // to the middle and sag a little, the way a popped gum bubble collapses.
+    var GUM = [
+      'M-12 -6C-6 -14 8 -13 13 -6C17 0 12 9 4 9C-2 9 -4 14 -10 12C-16 10 -16 0 -12 -6Z',
+      'M-16 -2C-12 -8 -2 -6 4 -8C10 -10 17 -6 16 0C15 6 7 5 1 7C-6 9 -18 6 -16 -2Z',
+      'M-6 -12C2 -15 10 -8 9 -1C8 6 12 12 5 14C-2 16 -4 8 -8 4C-13 -1 -13 -9 -6 -12Z'
+    ];
+    var POP_SCALE = 1.38, CX = 210, CYH = 168;  // heart's scale and centre at the moment it pops
+    function heartOutline(perSegment) {
+      var pts = [];
+      for (var seg = 0; seg < 4; seg++) {
+        var b = seg * 6;
+        for (var j = 0; j < perSegment; j++) {
+          var t = j / perSegment, u = 1 - t;
+          pts.push([
+            u * u * u * HEART[b] + 3 * u * u * t * HEART[b + 2] + 3 * u * t * t * HEART[b + 4] + t * t * t * HEART[b + 6],
+            u * u * u * HEART[b + 1] + 3 * u * u * t * HEART[b + 3] + 3 * u * t * t * HEART[b + 5] + t * t * t * HEART[b + 7]
+          ]);
+        }
       }
+      return pts;
     }
-    function burst(n) {
-      if (!canAnimate || reduce) return;
-      for (var i = 0; i < n; i++) {
-        var ang = (Math.PI * 2 * i) / n + Math.random() * 0.6;
-        var dist = 120 + Math.random() * 70;
-        var s = 0.7 + Math.random() * 0.8;
-        var rot = (Math.random() - 0.5) * 70;
-        var dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist * 0.8;
-        var u = mini(sparks, 210, 160, COLORS[i % COLORS.length]);
-        u.animate([
-          { transform: 'translate(0px,0px) scale(0.2) rotate(0deg)', opacity: 0 },
-          { transform: 'translate(' + dx * 0.55 + 'px,' + dy * 0.55 + 'px) scale(' + s + ') rotate(' + rot / 2 + 'deg)', opacity: 1, offset: 0.35 },
-          { transform: 'translate(' + dx + 'px,' + (dy - 40) + 'px) scale(' + s * 0.7 + ') rotate(' + rot + 'deg)', opacity: 0 }
-        ], { duration: 1300 + Math.random() * 500, easing: 'cubic-bezier(.15,.7,.3,1)', fill: 'forwards' }).onfinish = remover(u);
-      }
+    function tf(x, y, r, sx, sy) {
+      return 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + r.toFixed(0) +
+        'deg) scale(' + sx.toFixed(2) + ',' + sy.toFixed(2) + ')';
     }
-    function squeeze() {
-      if (!canAnimate || reduce) return;
-      var base = heartMove.style.transform || 'translate(0px,0px)';
-      heartMove.animate([
-        { transform: base + ' scale(1)' },
-        { transform: base + ' scale(0.9, 1.08)', offset: 0.3 },
-        { transform: base + ' scale(1.12)', offset: 0.6 },
-        { transform: base + ' scale(1)' }
-      ], { duration: 520, easing: 'ease-out' });
+    function gumBurst() {
+      heartOutline(4).forEach(function (pt, i) {
+        var px = CX + (pt[0] - CX) * POP_SCALE, py = CYH + (pt[1] - CYH) * POP_SCALE;
+        var dx = px - CX, dy = py - CYH, len = Math.sqrt(dx * dx + dy * dy) || 1;
+        dx /= len; dy /= len;
+        var ang = Math.atan2(dy, dx) * 180 / Math.PI + 90;
+        var size = 1.25 + Math.random() * 0.8;
+        var fling = 24 + Math.random() * 22;
+        var shred = document.createElementNS(NS, 'path');
+        shred.setAttribute('d', GUM[i % GUM.length]);
+        shred.setAttribute('fill', i % 3 ? '#f190a5' : '#f6b3c0');
+        shred.setAttribute('class', 'gum');
+        sparks.appendChild(shred);
+        shred.animate([
+          { transform: tf(px, py, ang, size * 1.1, size * 0.5), opacity: 1, easing: 'cubic-bezier(.1,.9,.3,1)' },
+          { transform: tf(px + dx * fling, py + dy * fling, ang + 15, size * 1.35, size * 0.75), opacity: 1, offset: 0.14, easing: 'cubic-bezier(.5,0,.5,1)' },
+          { transform: tf(px + dx * fling * 0.4, py + dy * fling * 0.4 + 8, ang + 5, size * 0.95, size * 1.1), opacity: 1, offset: 0.36, easing: 'cubic-bezier(.6,0,.4,1)' },
+          { transform: tf(CX + (px - CX) * 0.45, CYH + (py - CYH) * 0.45 + 16, ang, size * 0.75, size * 0.8), opacity: 1, offset: 0.68, easing: 'ease-in' },
+          { transform: tf(CX, CYH + 10, ang, size * 0.2, size * 0.2), opacity: 0 }
+        ], { duration: 1250 + Math.random() * 150, fill: 'forwards' }).onfinish = remover(shred);
+      });
     }
 
-    // Timeline
-    var raf = 0, t0 = 0, popped = false, wobbled = false, playing = false;
+    // Loop: form the heart, let it beat, pop it like gum, start again
+    var phase = 'idle', raf = 0, t0 = 0, wobbled = false, holdTimer = 0, pending = false, inView = true;
     function frame(now) {
       if (!t0) t0 = now;
       var t = now - t0;
       render(t);
       if (!wobbled && t >= 2600) { wobbled = true; wobble(); }
-      if (!popped && t >= 3850) { popped = true; ripple(); burst(12); }
-      if (t < DURATION) { raf = requestAnimationFrame(frame); } else { finish(); }
-    }
-    function finish() {
-      render(DURATION);
-      playing = false;
+      if (t < FORM_END) { raf = requestAnimationFrame(frame); return; }
+      render(FORM_END);
+      phase = 'heart';
       svg.classList.add('done');
+      holdTimer = setTimeout(gumPop, HOLD);
     }
     function play() {
-      if (reduce || !window.requestAnimationFrame) { finish(); return; }
-      cancelAnimationFrame(raf);
+      if (reduce || !canAnimate || !window.requestAnimationFrame) {
+        render(FORM_END);
+        phase = 'heart';
+        svg.classList.add('done');
+        return;
+      }
+      if (!inView) { pending = true; return; }
+      pending = false;
+      phase = 'forming';
       svg.classList.remove('done', 'excited');
-      popped = false;
       wobbled = false;
-      playing = true;
       t0 = 0;
+      cancelAnimationFrame(raf);
       raf = requestAnimationFrame(frame);
     }
+    function gumPop() {
+      if (phase !== 'heart' || reduce || !canAnimate) return;
+      phase = 'popping';
+      clearTimeout(holdTimer);
+      // Inflate like a gum bubble: stretch, wobble, grow thin, then pop
+      var inflate = heartBeat.animate([
+        { transform: 'scale(1)', opacity: 1 },
+        { transform: 'scale(1.1, 1.04)', offset: 0.18 },
+        { transform: 'scale(1.08, 1.14)', offset: 0.36 },
+        { transform: 'scale(1.24, 1.18)', offset: 0.56 },
+        { transform: 'scale(1.22, 1.3)', offset: 0.74 },
+        { transform: 'scale(1.38)', opacity: 0.92, offset: 0.95 },
+        { transform: 'scale(1.42)', opacity: 0 }
+      ], { duration: 1100, easing: 'ease-in-out', fill: 'forwards' });
+      setTimeout(function () {
+        svg.classList.remove('done', 'excited');
+        gumBurst();
+      }, 1040);
+      setTimeout(function () {
+        render(0);
+        inflate.cancel();
+        play();
+      }, 1040 + 1400);
+    }
 
-    // Small hearts drifting up behind the big one
-    var inView = true;
+    // Small hearts drifting up behind the big one while it beats
     function drift() {
-      if (!canAnimate || reduce || !inView || document.hidden || !svg.classList.contains('done')) return;
+      if (!canAnimate || reduce || !inView || document.hidden || phase !== 'heart') return;
       var u = mini(ambientLayer, 150 + Math.random() * 120, 110 + Math.random() * 40,
         COLORS[Math.floor(Math.random() * COLORS.length)]);
       var s = 0.45 + Math.random() * 0.55, sway = (Math.random() - 0.5) * 50;
@@ -313,10 +347,9 @@
     }
     setInterval(drift, 850);
 
-    // Interaction: tilt toward the pointer, beat faster on hover, burst on tap
+    // Interaction: tilt toward the pointer, beat faster on hover, pop on tap
     if (!reduce) {
       art.addEventListener('pointermove', function (e) {
-        if (!svg.classList.contains('done')) return;
         var r = svg.getBoundingClientRect();
         var px = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
         var py = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
@@ -328,17 +361,12 @@
         heartMove.style.transform = '';
         svg.classList.remove('excited');
       });
-      heartPath.addEventListener('pointerenter', function () { if (svg.classList.contains('done')) svg.classList.add('excited'); });
+      heartPath.addEventListener('pointerenter', function () { if (phase === 'heart') svg.classList.add('excited'); });
       heartPath.addEventListener('pointerleave', function () { svg.classList.remove('excited'); });
     }
-    svg.addEventListener('click', function () {
-      if (playing) return;
-      squeeze();
-      burst(14);
-    });
-    if (replayBtn) replayBtn.addEventListener('click', play);
+    svg.addEventListener('click', gumPop);
 
-    // Start when the artwork scrolls into view
+    // Start when the artwork scrolls into view; pause between loops while it is off screen
     render(0);
     svg.classList.add('ready');
     if ('IntersectionObserver' in window) {
@@ -346,7 +374,7 @@
       new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           inView = entry.isIntersecting;
-          if (inView && !started) { started = true; play(); }
+          if (inView && (!started || pending)) { started = true; play(); }
         });
       }, { threshold: 0.35 }).observe(svg);
     } else {

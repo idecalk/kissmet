@@ -136,7 +136,7 @@ a { color: inherit; }
 .lbl-mid { font-size: 18px; letter-spacing: 0.02em; fill: var(--nar-deep); font-weight: 500; }
 
 /* Circles meet, vanish, and the pink overlap becomes a heart (driven by script.js) */
-.orb, .heart-move, .ripple, .mini { transform-box: fill-box; transform-origin: center; }
+.orb, .heart-move, .gum, .mini { transform-box: fill-box; transform-origin: center; }
 .heart-move { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 .heart { transform-box: fill-box; transform-origin: 50% 55%; }
 .venn.done .heart { animation: beat 2.4s ease-in-out infinite; }
@@ -149,8 +149,7 @@ a { color: inherit; }
 }
 .heart-shine { opacity: 0; pointer-events: none; transition: opacity .7s ease .15s; }
 .venn.done .heart-shine { opacity: .75; }
-.ripple { fill: none; stroke: var(--pink); stroke-width: 2.5; }
-.mini { pointer-events: none; }
+.mini, .gum { pointer-events: none; }
 
 .art-controls {
   display: flex;
@@ -166,24 +165,8 @@ a { color: inherit; }
   transition: opacity .5s ease .4s, transform .5s ease .4s;
 }
 html:not(.js) .art-controls { display: none; }
-.venn.done + .art-controls { opacity: 1; transform: none; }
+.venn.ready + .art-controls { opacity: 1; transform: none; }
 .hint-heart { color: var(--flag); }
-.replay {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font: 500 0.88rem/1 var(--sans);
-  color: var(--nar);
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 9px 15px;
-  cursor: pointer;
-  transition: border-color .15s, background .15s;
-}
-.replay:hover { border-color: var(--pink); background: #fff; }
-.replay:focus-visible { outline: 2px solid var(--nar); outline-offset: 3px; }
-.replay svg { width: 15px; height: 15px; }
 
 .define {
   margin: 18px auto 0;
