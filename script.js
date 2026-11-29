@@ -288,20 +288,7 @@
         var a2 = Math.random() * Math.PI * 2, r2 = 20 + Math.random() * 60;
         shred(CX + Math.cos(a2) * r2, CYH + Math.sin(a2) * r2, Math.cos(a2), Math.sin(a2), i++);
       }
-      // a quick "pop!" and a small shake so the burst reads at a glance
-      var word = document.createElementNS(NS, 'text');
-      word.setAttribute('x', CX);
-      word.setAttribute('y', CYH + 14);
-      word.setAttribute('text-anchor', 'middle');
-      word.setAttribute('class', 'pop-word');
-      word.textContent = 'pop!';
-      sparks.appendChild(word);
-      word.animate([
-        { transform: 'scale(0.3) rotate(-8deg)', opacity: 0 },
-        { transform: 'scale(1.2) rotate(-4deg)', opacity: 1, offset: 0.25 },
-        { transform: 'scale(1) rotate(-6deg) translateY(-6px)', opacity: 1, offset: 0.55 },
-        { transform: 'scale(1.05) rotate(-6deg) translateY(-16px)', opacity: 0 }
-      ], { duration: 900, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' }).onfinish = remover(word);
+      // a small shake so the burst reads at a glance
       try {
         svg.animate([
           { translate: '0px 0px' }, { translate: '-6px 2px' }, { translate: '6px -2px' },
