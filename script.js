@@ -8,12 +8,20 @@
       'meta.desc': 'Psychology based matchmaking for the Turkish diaspora, with psychologists, algorithm and AI.',
       'nav.how': 'How it works',
       'nav.faq': 'FAQ',
-      'nav.cta': 'Take the quiz',
+      'nav.cta': 'Join the waitlist',
+      'nav.ctaShort': 'Join',
+      'hero.quiz': 'Or take the quiz',
+      'join.label': 'Email address',
+      'join.ph': 'Your email',
+      'join.cta': 'Join the waitlist',
+      'join.note': 'One email when we open. Nothing else.',
+      'join.done': 'You\u2019re on the list. We\u2019ll write when we open.',
+      'join.invalid': 'Please enter a valid email.',
+      'join.error': 'Something went wrong. Please try again.',
+      'join.activate': 'Almost ready: activate the form from the email FormSubmit sent.',
       'hero.eyebrow': 'Matchmaking for the Turkish diaspora',
       'hero.title': 'Kısmet, with a little help from <em>science</em>.',
       'hero.lede': 'Understood by psychologists. Matched by algorithm and AI.',
-      'hero.cta': 'Take the quiz',
-      'status': 'Applications open soon',
       'art.title': 'A red circle and a white circle meet, and the pink they make becomes a heart',
       'def.pos': 'noun, Turkish',
       'def.text': 'fate; the one you were meant to meet.',
@@ -56,7 +64,7 @@
       'quiz.q3b': 'Something new we build',
       'quiz.result': 'Your style',
       'quiz.again': 'Try again',
-      'quiz.next': 'When do we open?',
+      'quiz.next': 'Join the waitlist',
       'quiz.r3t': 'The Warm Connector',
       'quiz.r3d': 'You love a full table and say what you feel.',
       'quiz.r2t': 'The Bridge Builder',
@@ -73,22 +81,29 @@
       'faq.q3': 'Is it private?',
       'faq.a3': 'Yes. Your profile is never public.',
       'faq.q4': 'When can I join?',
-      'faq.a4': 'Soon. Check back here.',
+      'faq.a4': 'Soon. Join the waitlist and we will email you when we open.',
       'closing.cities': 'Istanbul or Illinois. Ankara or Amsterdam.',
-      'closing.title': 'Your kısmet might be <em>closer</em> than you think.',
-      'closing.cta': 'Take the quiz'
+      'closing.title': 'Your kısmet might be <em>closer</em> than you think.'
     },
     tr: {
       'meta.title': 'Kissmet · Yurt dışındaki Türkler için eşleştirme',
       'meta.desc': 'Yurt dışındaki Türkler için psikolojiye dayalı eşleştirme. Psikologlar, algoritma ve yapay zekâ bir arada.',
       'nav.how': 'Nasıl çalışır',
       'nav.faq': 'SSS',
-      'nav.cta': 'Teste başla',
+      'nav.cta': 'Listeye katıl',
+      'nav.ctaShort': 'Katıl',
+      'hero.quiz': 'Ya da testi çöz',
+      'join.label': 'E-posta adresin',
+      'join.ph': 'E-posta adresin',
+      'join.cta': 'Listeye katıl',
+      'join.note': 'Açıldığımızda tek bir e-posta. Başka hiçbir şey.',
+      'join.done': 'Listedesin. Açıldığımızda yazacağız.',
+      'join.invalid': 'Lütfen geçerli bir e-posta yaz.',
+      'join.error': 'Bir sorun oldu. Lütfen tekrar dene.',
+      'join.activate': 'Neredeyse hazır: FormSubmit\u2019in gönderdiği e-postadan formu etkinleştir.',
       'hero.eyebrow': 'Yurt dışındaki Türkler için eşleştirme',
       'hero.title': 'Kısmet, biraz da <em>bilimle</em>.',
       'hero.lede': 'Psikologlar seni tanır, algoritma ve yapay zekâ sana uyanı bulur.',
-      'hero.cta': 'Teste başla',
-      'status': 'Başvurular çok yakında',
       'art.title': 'Kırmızı ve beyaz iki daire buluşuyor, oluşan pembe bir kalbe dönüşüyor',
       'def.pos': 'isim',
       'def.text': 'nasip; karşına çıkması gereken o kişi.',
@@ -131,7 +146,7 @@
       'quiz.q3b': 'Birlikte kurduğumuz yeni bir şey',
       'quiz.result': 'Senin tarzın',
       'quiz.again': 'Tekrar dene',
-      'quiz.next': 'Ne zaman açılıyor?',
+      'quiz.next': 'Listeye katıl',
       'quiz.r3t': 'Sıcak Yürek',
       'quiz.r3d': 'Kalabalık sofraları sever, hissettiğini söylersin.',
       'quiz.r2t': 'Köprü Kuran',
@@ -148,10 +163,9 @@
       'faq.q3': 'Bilgilerim gizli mi?',
       'faq.a3': 'Evet. Profilin asla herkese açık olmaz.',
       'faq.q4': 'Ne zaman katılabilirim?',
-      'faq.a4': 'Çok yakında. Takipte kal.',
+      'faq.a4': 'Çok yakında. Listeye katıl, açıldığımızda sana e-posta gönderelim.',
       'closing.cities': 'İstanbul ya da Illinois. Ankara ya da Amsterdam.',
-      'closing.title': 'Kısmetin sandığından <em>yakın</em> olabilir.',
-      'closing.cta': 'Teste başla'
+      'closing.title': 'Kısmetin sandığından <em>yakın</em> olabilir.'
     }
   };
 
@@ -174,6 +188,10 @@
       if (value == null) return;
       if (el instanceof SVGElement) el.textContent = value;
       else el.innerHTML = value;
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
+      var value = dict[el.getAttribute('data-i18n-ph')];
+      if (value != null) el.setAttribute('placeholder', value);
     });
     document.title = dict['meta.title'];
     if (metaDesc) metaDesc.setAttribute('content', dict['meta.desc']);
@@ -390,6 +408,87 @@
   function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 8); }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  /* ---------- Waitlist: sign-ups are emailed to the team through FormSubmit ---------- */
+  (function waitlist() {
+    var forms = Array.prototype.slice.call(document.querySelectorAll('form.join'));
+    if (!forms.length) return;
+    var ENDPOINT = 'https://formsubmit.co/ajax/' + ['idilecealkan', 'college.harvard.edu'].join('@');
+    var JOINED = 'kissmet-joined';
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    function setMsg(form, key) {
+      var m = form.querySelector('.join-msg');
+      m.setAttribute('data-key', key || '');
+      m.textContent = key ? t(key) : '';
+    }
+    function markDone(form) {
+      form.classList.remove('sending', 'invalid');
+      form.classList.add('done');
+      setMsg(form, 'join.done');
+    }
+    var joined = false;
+    try { joined = localStorage.getItem(JOINED) === '1'; } catch (e) {}
+    if (joined) forms.forEach(markDone);
+    langHooks.push(function () {
+      forms.forEach(function (f) {
+        var m = f.querySelector('.join-msg'), k = m.getAttribute('data-key');
+        if (k) m.textContent = t(k);
+      });
+    });
+    forms.forEach(function (form) {
+      var input = form.querySelector('input[type="email"]');
+      input.addEventListener('input', function () {
+        if (form.classList.contains('invalid')) { form.classList.remove('invalid'); setMsg(form, ''); }
+      });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (form.classList.contains('sending')) return;
+        var email = input.value.trim();
+        if (!EMAIL_RE.test(email)) {
+          form.classList.remove('invalid');
+          void form.offsetWidth;
+          form.classList.add('invalid');
+          setMsg(form, 'join.invalid');
+          input.focus();
+          return;
+        }
+        if (form.querySelector('.hp').value) { markDone(form); return; }   // a bot filled the hidden field
+        form.classList.add('sending');
+        setMsg(form, '');
+        fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            email: email,
+            language: root.lang === 'tr' ? 'Türkçe' : 'English',
+            _subject: 'Kissmet waitlist: new sign-up',
+            _template: 'table',
+            _honey: ''
+          })
+        })
+          .then(function (r) { return r.json().catch(function () { return {}; }); })
+          .then(function (data) {
+            if (data && String(data.success) === 'true') {
+              try { localStorage.setItem(JOINED, '1'); } catch (e) {}
+              forms.forEach(markDone);
+            } else {
+              form.classList.remove('sending');
+              setMsg(form, /activat/i.test((data && data.message) || '') ? 'join.activate' : 'join.error');
+            }
+          })
+          .catch(function () { form.classList.remove('sending'); setMsg(form, 'join.error'); });
+      });
+    });
+    // "Join the waitlist" links: if the hero form is on screen, focus it instead of scrolling away
+    document.querySelectorAll('[data-join-link]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var heroInput = document.getElementById('joinEmail1');
+        if (!heroInput || forms[0].classList.contains('done')) return;
+        var r = heroInput.getBoundingClientRect();
+        if (r.top > 70 && r.bottom < window.innerHeight) { e.preventDefault(); heroInput.focus(); }
+      });
+    });
+  })();
 
   /* ---------- Quiz ---------- */
   (function quiz() {
