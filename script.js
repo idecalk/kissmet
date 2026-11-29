@@ -277,57 +277,106 @@
         { transform: tf(ex, ey + fall, ang + rot, size * 0.7, size * 1.25), opacity: 0 }
       ], { duration: 1400 + Math.random() * 300, fill: 'forwards' }).onfinish = remover(el);
     }
-    // The letters of "kissmet" burst out of the popped bubble and float down like leaves
+    // The letters of "kissmet" burst out of the popped bubble and float down like leaves.
+    // Each letter is a small physics body: the burst slows down with air drag, then it
+    // glides like a leaf (pendulum swing, faster in the middle of a swing, slower at the
+    // ends, banking toward where it moves), lands, rocks and settles. They land in order
+    // so the word lies on the ground, then fade.
+    var LETTER_COLORS = ['#8e1a2d', '#b3233a', '#c8102e'];
+    var letters = [], lettersRaf = 0, lettersLast = 0;
     function leafLetters() {
       var text = heartLabel.textContent;
-      var GROUND = 284;
-      for (var i = 0; i < text.length; i++) {
-        var cx, base = 160;
+      var n = text.length, GROUND = 274;
+      for (var i = 0; i < n; i++) {
+        var cx;
         try {
           var box = heartLabel.getExtentOfChar(i);
           cx = box.x + box.width / 2;
         } catch (e) {
-          cx = CX + (i - (text.length - 1) / 2) * 10;
+          cx = CX + (i - (n - 1) / 2) * 10;
         }
         // where the letter sits on the inflated bubble at the moment it pops
-        var x0 = CX + (cx - CX) * POP_SCALE, y0 = CYH + (base - CYH) * POP_SCALE;
-        var letter = document.createElementNS(NS, 'text');
-        letter.textContent = text.charAt(i);
-        letter.setAttribute('x', 0);
-        letter.setAttribute('y', 0);
-        letter.setAttribute('text-anchor', 'middle');
-        letter.setAttribute('class', 'leaf-letter');
-        sparks.appendChild(letter);
-
-        var ground = GROUND + Math.random() * 10;
-        var topX = x0 + (x0 - CX) * 0.35 + (Math.random() - 0.5) * 30;
-        var topY = y0 - (35 + Math.random() * 35);
-        var swayA = 24 + Math.random() * 18, swayF = 1.3 + Math.random() * 0.8, phase = Math.random() * Math.PI * 2;
-        var drift = (Math.random() - 0.5) * 70, flutter = 32 + Math.random() * 20;
-        var restTilt = (Math.random() - 0.5) * 50;
-        var frames = [
-          { transform: tf(x0, y0, 0, 1, 1), opacity: 1, offset: 0, easing: 'cubic-bezier(.1,.8,.3,1)' },
-          { transform: tf(topX, topY, (Math.random() - 0.5) * 40, 1.15, 1.15), opacity: 1, offset: 0.1, easing: 'ease-in-out' }
-        ];
-        var STEPS = 14, FALL_END = 0.84;
-        for (var k = 1; k <= STEPS; k++) {
-          var f = k / STEPS, wave = phase + f * swayF * Math.PI * 2;
-          frames.push({
-            transform: tf(
-              topX + drift * f + swayA * Math.sin(wave) * (1 - f * 0.4),
-              topY + (ground - topY) * f,
-              k === STEPS ? restTilt : flutter * Math.sin(wave + 0.6),
-              1, 1),
-            opacity: 1,
-            offset: 0.1 + (FALL_END - 0.1) * f,
-            easing: 'ease-in-out'
-          });
-        }
-        var landed = frames[frames.length - 1].transform;
-        frames.push({ transform: landed, opacity: 1, offset: 0.93 });
-        frames.push({ transform: landed, opacity: 0, offset: 1 });
-        letter.animate(frames, { duration: 6200 + Math.random() * 700, delay: i * 45, fill: 'both' }).onfinish = remover(letter);
+        var x0 = CX + (cx - CX) * POP_SCALE, y0 = CYH + (154 - CYH) * POP_SCALE;
+        var el = document.createElementNS(NS, 'text');
+        el.textContent = text.charAt(i);
+        el.setAttribute('x', 0);
+        el.setAttribute('y', 9);              // so the glyph's middle sits on the pivot
+        el.setAttribute('text-anchor', 'middle');
+        el.setAttribute('class', 'leaf-letter');
+        el.setAttribute('fill', LETTER_COLORS[i % LETTER_COLORS.length]);
+        el.setAttribute('filter', 'url(#letterShadow)');
+        sparks.appendChild(el);
+        var side = (x0 - CX) / 60;
+        letters.push({
+          el: el, x: x0, y: y0,
+          vx: side * 70 + (Math.random() - 0.5) * 60,
+          vy: -(150 + Math.random() * 90),
+          t: 0, rot: (Math.random() - 0.5) * 30, spin: (Math.random() - 0.5) * 400,
+          swing: 0.75 + Math.random() * 0.35,          // swings per second
+          amp: 30 + Math.random() * 20,                // swing width
+          phase: Math.random() * Math.PI * 2,
+          fall: 36 + Math.random() * 12,               // gliding speed
+          xLand: CX,
+          ground: GROUND + (Math.random() - 0.5) * 4,
+          rest: (Math.random() - 0.5) * 10,
+          landed: false, landT: 0, landX: 0, landRot: 0, sx: 1
+        });
       }
+      // land in order, spaced by each glyph's real width, so the word reads cleanly on the ground
+      var batch = letters.slice(-n);
+      var widths = batch.map(function (L) { try { return L.el.getComputedTextLength() || 16; } catch (e) { return 16; } });
+      var TRACK = 4, total = widths.reduce(function (sum, w) { return sum + w; }, 0) + TRACK * (n - 1);
+      var cursor = CX - total / 2;
+      batch.forEach(function (L, k) { L.xLand = cursor + widths[k] / 2; cursor += widths[k] + TRACK; });
+      lettersLast = 0;
+      cancelAnimationFrame(lettersRaf);
+      lettersRaf = requestAnimationFrame(stepLetters);
+    }
+    function stepLetters(now) {
+      var dt = lettersLast ? Math.min(0.05, (now - lettersLast) / 1000) : 0.016;
+      lettersLast = now;
+      letters = letters.filter(function (L) {
+        if (!L.landed) {
+          L.t += dt;
+          var w = L.swing * Math.PI * 2, wave = w * L.t + L.phase;
+          var glide = 1 - Math.exp(-1.4 * L.t);                     // leaf motion fades in after the burst
+          // horizontal: pendulum swing plus a gentle steer toward its landing spot
+          var vxLeaf = L.amp * w * Math.cos(wave) * glide * 0.5 + (L.xLand - L.x) * 0.55 * glide;
+          L.vx += (vxLeaf - L.vx) * (1 - Math.exp(-3.2 * dt));
+          // vertical: drag pulls toward a gliding speed that is fastest mid-swing
+          var c = Math.cos(wave);
+          var vyLeaf = L.fall * (0.45 + 1.1 * c * c);
+          L.vy += (vyLeaf - L.vy) * (1 - Math.exp(-2.4 * dt));
+          L.x += L.vx * dt;
+          L.y += L.vy * dt;
+          // bank toward the direction of travel, like a leaf; the burst spin dies away
+          L.spin *= Math.exp(-3 * dt);
+          L.rot += L.spin * dt;
+          var bank = Math.max(-40, Math.min(40, L.vx * 0.55));
+          L.rot += (bank - L.rot) * (1 - Math.exp(-4 * dt)) * glide;
+          // a slow turn over, as if the letter were a thin leaf seen edge on
+          L.sx = 1 - 0.28 * glide * (0.5 + 0.5 * Math.sin(wave * 0.5 + L.phase));
+          if (L.y >= L.ground) {
+            L.y = L.ground;
+            L.landed = true;
+            L.landX = L.x;
+            L.landRot = L.rot;
+          }
+        } else {
+          L.landT += dt;
+          var settle = Math.exp(-4.5 * L.landT);
+          L.rot = L.rest + (L.landRot - L.rest) * settle * Math.cos(11 * L.landT);
+          L.x = L.xLand + (L.landX - L.xLand) * Math.exp(-5 * L.landT);
+          L.sx += (1 - L.sx) * (1 - Math.exp(-8 * dt));
+        }
+        var fade = L.landed ? Math.max(0, Math.min(1, 1 - (L.landT - 1.2) / 0.8)) : 1;
+        L.el.setAttribute('transform', 'translate(' + L.x.toFixed(2) + ' ' + L.y.toFixed(2) + ') rotate(' +
+          L.rot.toFixed(2) + ') scale(' + L.sx.toFixed(3) + ' 1)');
+        L.el.style.opacity = String(fade);
+        if (fade <= 0 || L.t > 9) { remover(L.el)(); return false; }
+        return true;
+      });
+      if (letters.length) lettersRaf = requestAnimationFrame(stepLetters);
     }
     function gumBurst() {
       leafLetters();
@@ -401,7 +450,7 @@
         render(0);
         inflate.cancel();
         play();
-      }, 630 + 5700);
+      }, 630 + 5200);
     }
 
     // Small hearts drifting up behind the big one while it beats
