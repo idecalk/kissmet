@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=24">
+  <link rel="stylesheet" href="styles.css?v=25">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -74,27 +74,28 @@
 
       <figure class="hero-art">
         <div class="km-follow" id="kmFollow"><div class="km-beat" id="kmBeat">
-          <svg id="km" viewBox="0 0 400 320" role="img" aria-labelledby="kmTitle">
-            <title id="kmTitle" data-i18n="art.title">A red circle and a white circle meet, and the pink they make becomes a heart</title>
+          <svg id="km" viewBox="0 0 400 290" role="img" aria-labelledby="kmTitle">
+            <title id="kmTitle" data-i18n="art.title">A red circle and a white circle meet, and a small pink heart forms where they overlap</title>
             <defs>
               <radialGradient id="kmRed" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#E53A50"/><stop offset="1" stop-color="#B80E2A"/></radialGradient>
               <radialGradient id="kmWhite" cx=".62" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F6EEEB"/></radialGradient>
-              <linearGradient id="kmPink" x1="0" y1=".15" x2="1" y2=".85"><stop offset="0" stop-color="#DC4561"/><stop offset=".5" stop-color="#F197AA"/><stop offset="1" stop-color="#FCDBE2"/></linearGradient>
-              <radialGradient id="kmDyeG"><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-              <radialGradient id="kmShineG"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-              <radialGradient id="kmShadowG"><stop offset="0" stop-color="#8E1A2D" stop-opacity=".2"/><stop offset="1" stop-color="#8E1A2D" stop-opacity="0"/></radialGradient>
-              <mask id="kmMask" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="320"><ellipse id="kmDye" cx="200" cy="118" rx="0" ry="0" fill="url(#kmDyeG)"/></mask>
-              <clipPath id="kmClip"><path id="kmClipPath"/></clipPath>
+              <linearGradient id="kmLensG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F1A0B0"/><stop offset="1" stop-color="#FAD5DD"/></linearGradient>
+              <linearGradient id="kmHeartFill" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#E0365A"/><stop offset=".5" stop-color="#EC5F7E"/><stop offset="1" stop-color="#F494A8"/></linearGradient>
+              <radialGradient id="kmHeartShine" cx=".3" cy=".26" r=".34"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+              <radialGradient id="kmGlowG"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".45"/><stop offset=".6" stop-color="#FDE7EC" stop-opacity=".2"/><stop offset="1" stop-color="#FDE7EC" stop-opacity="0"/></radialGradient>
+              <radialGradient id="kmShadowG"><stop offset="0" stop-color="#8E1A2D" stop-opacity=".18"/><stop offset="1" stop-color="#8E1A2D" stop-opacity="0"/></radialGradient>
             </defs>
-            <ellipse id="kmShadow" cx="200" cy="302" rx="120" ry="11" fill="url(#kmShadowG)" opacity="0"/>
-            <circle id="kmW" r="78" cx="0" cy="118" fill="url(#kmWhite)" stroke="#E2CDCB" stroke-width="1.5"/>
-            <circle id="kmR" r="78" cx="0" cy="118" fill="url(#kmRed)"/>
-            <path id="kmLens" fill="#F4A6B4"/>
-            <g mask="url(#kmMask)">
-              <path id="kmHeart" fill="url(#kmPink)"/>
-              <g clip-path="url(#kmClip)">
-                <g id="kmTrace" fill="none" stroke="#fff" stroke-width=".9" opacity="0"><circle id="kmT1" cy="118" r="78"/><circle id="kmT2" cy="118" r="78"/></g>
-                <ellipse id="kmShine" cx="150" cy="80" rx="120" ry="90" fill="url(#kmShineG)" opacity="0"/>
+            <ellipse id="kmShadow" cx="200" cy="268" rx="165" ry="11" fill="url(#kmShadowG)" opacity="0"/>
+            <circle id="kmW" r="105" cx="0" cy="140" transform="translate(267.5 0)" fill="url(#kmWhite)" stroke="#DCC6C3" stroke-width="1.5"/>
+            <circle id="kmR" r="105" cx="0" cy="140" transform="translate(132.5 0)" fill="url(#kmRed)"/>
+            <path id="kmLens" fill="url(#kmLensG)" d="M200 59.57A105 105 0 0 1 200 220.43A105 105 0 0 1 200 59.57Z"/>
+            <circle id="kmGlow" cx="200" cy="142" r="52" fill="url(#kmGlowG)" opacity="0"/>
+            <g transform="translate(200 143)">
+              <g id="kmHeartG" class="km-heart">
+                <g transform="scale(.36) translate(-100 -100)">
+                  <path d="M100 180C62 152 18 120 18 72C18 42 42 20 70 20C86 20 96 29 100 40C104 29 114 20 130 20C158 20 182 42 182 72C182 120 138 152 100 180Z" fill="url(#kmHeartFill)"/>
+                  <path d="M100 180C62 152 18 120 18 72C18 42 42 20 70 20C86 20 96 29 100 40C104 29 114 20 130 20C158 20 182 42 182 72C182 120 138 152 100 180Z" fill="url(#kmHeartShine)"/>
+                </g>
               </g>
             </g>
           </svg>
@@ -235,6 +236,6 @@
 
 </main>
 
-<script src="script.js?v=25"></script>
+<script src="script.js?v=26"></script>
 </body>
 </html>

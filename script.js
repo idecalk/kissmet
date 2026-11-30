@@ -22,7 +22,7 @@
       'hero.eyebrow': 'Matchmaking for the Turkish diaspora',
       'hero.title': 'Kısmet, with a little help from <em>science</em>.',
       'hero.lede': 'Understood by psychologists. Matched by algorithm and AI.',
-      'art.title': 'A red circle and a white circle meet, and the pink they make becomes a heart',
+      'art.title': 'A red circle and a white circle meet, and a small pink heart forms where they overlap',
       'def.pos': 'noun, Turkish',
       'def.text': 'fate; the one you were meant to meet.',
       'pause.pause': 'Pause animation',
@@ -104,7 +104,7 @@
       'hero.eyebrow': 'Yurt dışındaki Türkler için eşleştirme',
       'hero.title': 'Kısmet, biraz da <em>bilimle</em>.',
       'hero.lede': 'Psikologlar seni tanır, algoritma ve yapay zekâ sana uyanı bulur.',
-      'art.title': 'Kırmızı ve beyaz iki daire buluşuyor, oluşan pembe bir kalbe dönüşüyor',
+      'art.title': 'Kırmızı ve beyaz iki daire buluşuyor, kesiştikleri yerde küçük pembe bir kalp oluşuyor',
       'def.pos': 'isim',
       'def.text': 'nasip; karşına çıkması gereken o kişi.',
       'pause.pause': 'Animasyonu durdur',
@@ -209,33 +209,17 @@
     b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
   });
 
-  /* ---------- Hero: the heart was always there ----------
-     A red and a white circle glide to exactly the distance where two circles and two
-     tangents make a heart. Pink spreads from their overlap like dye, through both circles
-     to the tip. It plays once, then only breathes; it leans toward the pointer and gives
-     one soft heartbeat on tap. */
+  /* ---------- Hero: two circles, one small heart ----------
+     A red and a white circle (the Turkish colours) glide together. Where they overlap
+     the colour turns pink, and a small pink heart appears there. Plays once; then only
+     the little heart beats. It leans toward the pointer and beats once more on tap. */
   (function heart() {
     var $ = function (id) { return document.getElementById(id); };
     var svg = $('km');
     if (!svg) return;
     var figure = svg.closest('.hero-art');
-    var R = 78, CX = 200, CY = 118, C = R / Math.SQRT2, TIP = CY + 2.3 * R;
-    var START = 104, END = 4300, DYE_R = (TIP - CY) / 0.72 + 6;
+    var R = 105, CX = 200, CY = 140, S_START = 122, S_END = 67.5, END = 3000;
     var f = function (n) { return (+n).toFixed(2); };
-
-    function tangent(cx) {
-      var dx = CX - cx, dy = TIP - CY, d = Math.hypot(dx, dy);
-      var th = Math.atan2(dy, dx), a = Math.acos(R / d), s = cx < CX ? 1 : -1;
-      return [cx + R * Math.cos(th + s * a), CY + R * Math.sin(th + s * a)];
-    }
-    var L = tangent(CX - C), Rt = tangent(CX + C), CLEFT = CY - Math.sqrt(R * R - C * C);
-    var HEART = 'M' + CX + ' ' + f(TIP) + 'L' + f(L[0]) + ' ' + f(L[1]) +
-      'A' + R + ' ' + R + ' 0 0 1 ' + CX + ' ' + f(CLEFT) +
-      'A' + R + ' ' + R + ' 0 0 1 ' + f(Rt[0]) + ' ' + f(Rt[1]) + 'Z';
-    $('kmHeart').setAttribute('d', HEART);
-    $('kmClipPath').setAttribute('d', HEART);
-    $('kmT1').setAttribute('cx', f(CX - C));
-    $('kmT2').setAttribute('cx', f(CX + C));
 
     function lens(s) {
       if (s >= R) return 'M0 0';
@@ -253,38 +237,35 @@
         return 3 * y1 * u * (1 - u) * (1 - u) + 3 * y2 * u * u * (1 - u) + u * u * u;
       };
     }
-    var easeOut = bez(0.2, 0, 0, 1), glide = bez(0.55, 0, 0.1, 1), dye = bez(0.45, 0, 0.25, 1);
+    var easeOut = bez(0.2, 0, 0, 1), glide = bez(0.55, 0, 0.1, 1);
+    function popOut(x) { var c1 = 2.2, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
     function seg(x, a, b) { return Math.min(1, Math.max(0, (x - a) / (b - a))); }
 
-    var red = $('kmR'), white = $('kmW'), lensEl = $('kmLens'), dyeEl = $('kmDye');
-    var shadow = $('kmShadow'), shine = $('kmShine'), trace = $('kmTrace'), def = $('kmDef');
+    var red = $('kmR'), white = $('kmW'), lensEl = $('kmLens'), heartG = $('kmHeartG');
+    var glow = $('kmGlow'), shadow = $('kmShadow'), def = $('kmDef');
     function render(x) {
-      var appear = easeOut(seg(x, 0, 700));
-      var s = START + (C - START) * glide(seg(x, 500, 2700));
+      var appear = easeOut(seg(x, 0, 600));
+      var s = S_START + (S_END - S_START) * glide(seg(x, 250, 2050));
       var k = 0.94 + 0.06 * appear;
       red.setAttribute('transform', 'translate(' + f(CX - s) + ' ' + f(CY * (1 - k)) + ') scale(' + f(k) + ')');
       white.setAttribute('transform', 'translate(' + f(CX + s) + ' ' + f(CY * (1 - k)) + ') scale(' + f(k) + ')');
       red.style.opacity = white.style.opacity = appear;
       lensEl.setAttribute('d', lens(s));
-      var on = x >= 2300 ? 1 : 0, sp = dye(seg(x, 2300, 4300));
-      dyeEl.setAttribute('rx', f(on * (32 + (DYE_R - 32) * sp)));
-      dyeEl.setAttribute('ry', f(on * (77 + (DYE_R - 77) * sp)));
-      white.setAttribute('stroke-opacity', f(1 - sp));
-      shadow.setAttribute('opacity', f(easeOut(seg(x, 3000, 4300))));
-      shine.setAttribute('opacity', f(0.35 * easeOut(seg(x, 3600, 4300))));
-      trace.setAttribute('opacity', f(0.26 * easeOut(seg(x, 3700, 4300))));
+      shadow.setAttribute('opacity', f(appear));
+      var hp = seg(x, 1900, 2700);
+      heartG.style.transform = 'scale(' + f(hp > 0 ? Math.max(0, popOut(hp)) : 0) + ')';
+      glow.setAttribute('opacity', f(easeOut(seg(x, 1950, 2900))));
     }
 
     var raf = 0, state = 'waiting';
-    function showDef() { def.classList.add('on'); }
     function finish() {
       cancelAnimationFrame(raf);
       render(END);
-      [red, white, lensEl].forEach(function (el) { el.style.display = 'none'; });
-      showDef();
+      heartG.style.transform = '';
+      def.classList.add('on');
       state = 'idle';
       figure.classList.add('settled');
-      if (!reduce.matches) svg.classList.add('is-idle');
+      svg.classList.add('is-idle');
     }
     function play() {
       state = 'intro';
@@ -293,7 +274,7 @@
         t0 = t0 || now;
         var x = now - t0;
         render(x);
-        if (x > 3600) showDef();
+        if (x > 2400) def.classList.add('on');
         if (x < END) raf = requestAnimationFrame(frame); else finish();
       });
     }
@@ -310,20 +291,11 @@
       finish();
     }
     if (reduce.addEventListener) {
-      reduce.addEventListener('change', function () {
-        if (reduce.matches) { if (state === 'intro') finish(); svg.classList.remove('is-idle'); }
-        else if (state === 'idle') svg.classList.add('is-idle');
-      });
+      reduce.addEventListener('change', function () { if (reduce.matches && state === 'intro') finish(); });
     }
 
-    // Pointer: the heart leans up to 6px toward the cursor and its light follows (mouse only)
-    var follow = $('kmFollow'), lx = 0, ly = 0, tx = 0, ty = 0, lraf = 0;
-    function lightStep() {
-      lx += (tx - lx) * 0.08;
-      ly += (ty - ly) * 0.08;
-      shine.setAttribute('transform', 'translate(' + f(lx) + ' ' + f(ly) + ')');
-      lraf = (Math.abs(tx - lx) + Math.abs(ty - ly) > 0.05) ? requestAnimationFrame(lightStep) : 0;
-    }
+    // Pointer: the whole picture leans up to 6px toward the cursor (mouse only)
+    var follow = $('kmFollow');
     if (finePointer) {
       svg.addEventListener('pointermove', function (e) {
         if (state !== 'idle' || reduce.matches || root.classList.contains('paused')) return;
@@ -331,35 +303,26 @@
         var px = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
         var py = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
         follow.style.transform = 'translate(' + f(px * 6) + 'px,' + f(py * 6) + 'px)';
-        tx = 50 + px * 16;
-        ty = 30 + py * 16;
-        shine.style.opacity = '0.5';
-        if (!lraf) lraf = requestAnimationFrame(lightStep);
       });
-      svg.addEventListener('pointerleave', function () {
-        follow.style.transform = '';
-        tx = ty = 0;
-        shine.style.opacity = '';
-        if (!lraf) lraf = requestAnimationFrame(lightStep);
-      });
+      svg.addEventListener('pointerleave', function () { follow.style.transform = ''; });
     }
 
-    // Tap: one soft heartbeat (or, during the intro, settle at once)
+    // Tap: the little heart beats once more (or, during the intro, settle at once)
     var beating = null;
     svg.addEventListener('click', function () {
       if (state === 'intro') { finish(); return; }
-      if (reduce.matches || beating || !svg.animate) return;
-      beating = $('kmBeat').animate([
+      if (reduce.matches || beating || !heartG.animate) return;
+      beating = heartG.animate([
         { transform: 'scale(1)' },
-        { transform: 'scale(1.045)', offset: 0.16 },
-        { transform: 'scale(1)', offset: 0.32 },
-        { transform: 'scale(1.025)', offset: 0.48 },
+        { transform: 'scale(1.25)', offset: 0.18 },
+        { transform: 'scale(1)', offset: 0.38 },
+        { transform: 'scale(1.12)', offset: 0.56 },
         { transform: 'scale(1)' }
       ], { duration: 900, easing: 'cubic-bezier(.2,0,0,1)' });
       beating.onfinish = beating.oncancel = function () { beating = null; };
     });
 
-    // Pause the breathing (it repeats, so it needs a pause control)
+    // Pause the heartbeat (it repeats, so it needs a pause control)
     var pauseBtn = $('pauseBtn');
     function syncPause() {
       var p = root.classList.contains('paused');

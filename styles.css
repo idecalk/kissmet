@@ -241,11 +241,18 @@ button { font: inherit; color: inherit; }
 .hero-art { position: relative; margin: 0; justify-self: center; width: 100%; max-width: 500px; }
 .km-follow, .km-beat { will-change: transform; }
 .km-follow { transition: transform .9s var(--ease); }
-#km { display: block; width: 100%; height: auto; overflow: visible; transform-origin: 50% 62%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-#km.is-idle { animation: breath 7200ms cubic-bezier(.37, 0, .63, 1) infinite; }
-@keyframes breath { 50% { transform: scale(1.02); } }
-html.paused #km, #km.offscreen { animation-play-state: paused; }
-#kmShine { transition: opacity .5s var(--ease); }
+#km { display: block; width: 100%; height: auto; overflow: visible; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* the small heart where the two circles meet: pops in once, then beats softly */
+.km-heart { transform-box: fill-box; transform-origin: 50% 55%; }
+.js .km-heart { transform: scale(0); }
+.js #km.is-idle .km-heart { transform: none; animation: lubdub 4s cubic-bezier(.37, 0, .63, 1) infinite; }
+@keyframes lubdub {
+  0%, 34%, 100% { transform: scale(1); }
+  9% { transform: scale(1.13); }
+  17% { transform: scale(1); }
+  25% { transform: scale(1.07); }
+}
+html.paused #km .km-heart, #km.offscreen .km-heart { animation-play-state: paused; }
 
 .define { margin-top: 6px; text-align: center; color: var(--muted); font-size: .95rem; line-height: 1.5; }
 .js .define { opacity: 0; transform: translateY(8px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
